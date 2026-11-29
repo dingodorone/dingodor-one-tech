@@ -1,6 +1,31 @@
 {
   "posts": [
     {
+      "spotlight": false,
+      "ID": -193858069163040,
+      "title": "SwitchBot Solar Pan/Tilt Cam 2K ViewStation Kit : test complet, prix et avis",
+      "slug": "switchbot-solar-pan-tilt-cam-2k-viewstation-kit-test",
+      "date": "2026-11-29T15:19:07.804898+00:00",
+      "excerpt": "La caméra extérieure solaire 3 Mpx de SwitchBot avec écran intérieur 4,3 pouces : suivi 360°, stockage local sans abonnement, IP66. Prix dès 199,99 €.",
+      "featured_image": "/article-media/049cadb9839a89d51b9619a7ed5e4225b3ba87868d0343adf2ac6a699efafc86.webp",
+      "categories": [
+        "Sécurité",
+        "Caméra",
+        "Domotique"
+      ],
+      "tags": [
+        "SwitchBot",
+        "caméra extérieure",
+        "solaire",
+        "vidéo-surveillance",
+        "ViewStation",
+        "3 Mpx"
+      ],
+      "url": "/publications/switchbot-solar-pan-tilt-cam-2k-viewstation-kit-test.html",
+      "source": "github",
+      "sha256": "04290089db8cc16e10c869d9c16e42aee568d4502a30e6bdacfb549d37930ce7"
+    },
+    {
       "spotlight": true,
       "ID": -64707783431671,
       "title": "Guide complet : éviter les frais de douane sur AliExpress (2026)",
