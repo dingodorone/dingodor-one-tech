@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bons plans Banggood — Dingodor One Tech</title>
+<meta name="description" content="Les codes promo et bons plans Banggood du moment : jump starters, lampes, mini PC, projecteurs, scooters… avec code coupon, prix et entrepôt.">
+<link rel="canonical" href="https://dingodoronetech.eu.org/banggood-deals.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dingodor One Tech">
+<meta property="og:title" content="Bons plans Banggood — codes promo du moment">
+<meta property="og:description" content="Les offres Banggood actives : codes coupon, prix, entrepôts, photos.">
+<meta property="og:url" content="https://dingodoronetech.eu.org/banggood-deals.html">
+<meta property="og:image" content="https://dingodoronetech.eu.org/og-image.png">
+<link rel="icon" href="/favicon.svg?v=maison-1" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--card:#0e1b30;--line:#1e3a5c;--ink:#e8f0fa;--muted:#9db4cc;--accent:#4db8ff;--ok:#37d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Manrope,system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1060px;margin:0 auto;padding:26px 16px 60px}
+h1{font-size:1.35rem;margin:4px 0}
+.sub{color:var(--muted);font-size:.9rem;max-width:760px}
+.sub b{color:var(--ink)}
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(7,17,31,.97);border:1px solid var(--line);border-radius:14px;padding:10px;margin:18px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar input[type=search]{flex:2;min-width:180px;background:#0b1830;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 12px;font:600 .85rem Manrope,system-ui}
+.toolbar select{background:#0b1830;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 10px;font:600 .85rem Manrope,system-ui}
+.toolbar .count{font-size:.8rem;color:var(--muted);min-width:110px}
+button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:6px;font:800 .85rem Manrope,system-ui;padding:9px 14px;border-radius:9px;border:0;background:var(--accent);color:#04121f}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#0b1830}
+.card .name{font-weight:800;font-size:.92rem;line-height:1.35;min-height:2.7em}
+.card .meta{font-size:.75rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#12233c;border:1px solid #24466b;border-radius:7px;padding:1px 7px;color:#bcd6ee}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.price{font:800 1.05rem Manrope;color:var(--ok)}
+.code{font:800 .95rem Manrope;background:#12233c;border:1px dashed #37d6a066;color:var(--ok);border-radius:8px;padding:4px 9px}
+.code.none{border-style:solid;border-color:#3a5a7d;color:#8fa8c4}
+.mini{font:700 .78rem Manrope;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 9px}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.pick{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:5px;background:#0b1830;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:.72rem;color:var(--muted);cursor:pointer;user-select:none}
+.pick input{accent-color:var(--accent)}
+.pick.sel{border-color:var(--ok);color:var(--ok)}
+.exportbar{position:sticky;bottom:0;z-index:6;background:#0b1830;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.exportbar .n{font:800 .9rem Manrope}
+.status{color:var(--muted);font-size:.9rem;padding:20px 4px}
+.err{color:#ff8f8f}
+@media (max-width:560px){.card img{height:130px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Bons plans Banggood — codes promo du moment</h1>
+<p class="sub">Liste générée en direct depuis le tableur des affiliés Banggood : <b>uniquement les offres dont la date de fin n'est pas dépassée</b>. Le code s'applique à la caisse sur la page produit (en plus de ta réduction). Les liens partent via ton interstitiel <a href="/go.html" title="Redirection de confiance">Dingodor</a> : si ton bloqueur pub empêche le clic, utilise le bouton <b>Copier</b> pour coller le lien ailleurs.</p>
+<div class="toolbar">
+<input type="search" id="q" placeholder="Rechercher (marque, produit, catégorie…)">
+<select id="cat"><option value="">Toutes catégories</option></select>
+<select id="wh"><option value="">Tous entrepôts</option></select>
+<span class="count" id="count"></span>
+<button class="btn ghost" id="refresh" type="button">Rafraîchir</button>
+</div>
+<div id="status" class="status">Chargement du tableur Banggood…</div>
+<div class="grid" id="grid"></div>
+<div class="exportbar" hidden id="exportbar">
+<span class="n"><span id="selcount">0</span> produit(s) sélectionné(s)</span>
+<button class="btn" id="export" type="button">Copier dans mon éditeur (bon plan)</button>
+<span style="font-size:.72rem;color:var(--muted)">L'exporter copie le texte prêt à coller dans l'éditeur → onglet « Bon plan » (max 8 liens).</span>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+var SHEET='https://docs.google.com/spreadsheets/d/1h3a8-ThxKbO5MNv2EqDbmVLaNGXpNil9iJ1pZiI1pfg/gviz/tq?tqx=out:csv&gid=825289016';
+var AFF='DKGypeS838', ORIGIN='https://dingodoronetech.eu.org';
+var $=function(id){return document.getElementById(id)};
+var status=$('status'), grid=$('grid'), q=$('q'), cat=$('cat'), wh=$('wh'), count=$('count');
+var ALL=[], shown=[], sel=new Set();
+function csvParse(txt){
+  var rows=[], row=[], i=0, n=txt.length, inq=false;
+  while(i<n){
+    var ch=txt[i];
+    if(inq){
+      if(ch==='"'){ if(txt[i+1]==='"'){row[row.length-1]+='"';i+=2;continue;} inq=false;i++;continue; }
+      row[row.length-1]+=ch; i++;
+    } else if(ch==='"'){ inq=true; row[row.length-1]=''; i++; }
+    else if(ch==','){ row.push(''); i++; }
+    else if(ch=='\n'){ rows.push(row); row=[]; i++; }
+    else if(ch=='\r'){ if(txt[i+1]!=='\n')i++; i++; }
+    else { row[row.length-1]+=ch; i++; }
+  }
+  if(row.length)rows.push(row);
+  return rows;
+}
+function expKey(v){ // "11-30" -> mois*31+jour
+  var m=/^(\d{1,2})-(\d{1,2})$/.exec(String(v).trim());
+  return m?( +m[1]*31 + +m[2] ) : null;
+}
+function isActive(v){
+  var e=expKey(v); if(e===null)return false;
+  var now=new Date(), t=(now.getMonth()+1)*31+now.getDate();
+  var delta=(e-t)%373; if(delta<0)delta+=373;
+  return delta<=45; // expiré aujourd'hui ou dans < 45 jours
+}
+function affLink(u){
+  var base=u.replace(/[?&]sca_ref=[^&]*/,'');
+  if(/[?&]$/.test(base))base=base.replace(/[?&]$/,'');
+  var sep=base.indexOf('?')>=0?'&':'?';
+  return base+sep+'sca_ref='+AFF;
+}
+function normalize(u){ // liens www.banggood.com/fr/ -> www.banggood.com
+  return u.replace('https://www.banggood.com/fr/','https://www.banggood.com/');
+}
+function load(){
+  status.className='status'; status.textContent='Chargement du tableur Banggood…'; grid.replaceChildren();
+  fetch(SHEET,{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.text(); })
+  .then(function(txt){
+    var rows=csvParse(txt); if(rows.length<2)throw new Error('feuille vide');
+    var head=rows[0].map(function(h){return h.replace(/\s+/g,' ').trim();});
+    var ix={}; head.forEach(function(h,i){
+      var key=h.replace(/[^A-Za-z€]/g,'');
+      if(/^ExpiryDate$/.test(key))ix.exp=i; else if(/^Update$/.test(key))ix.upd=i;
+      else if(/^Category$/.test(key))ix.cat=i; else if(/^Brand$/.test(key))ix.brand=i;
+      else if(/^Warehouse$/.test(key))ix.wh=i; else if(/^ProductID$/.test(key))ix.pid=i;
+      else if(/^ProductName/.test(key))ix.name=i; else if(/^Link$/.test(key))ix.link=i;
+      else if(/^CouponCode/.test(key))ix.code=i; else if(/^CouponPrice€$/.test(key))ix.pe=i;
+      else if(/^CouponPrice\$$/.test(key))ix.usd=i; else if(/^ImageLink$/.test(key))ix.img=i;
+    });
+    if(ix.link===undefined||ix.name===undefined)throw new Error('entêtes non reconnues (colonne Link ?)');
+    ALL=[];
+    for(var r=1;r<rows.length;r++){
+      var L=rows[r]; if(!L[ix.link])continue;
+      var link=normalize(L[ix.link].trim());
+      if(!/^https:\/\/(www\.)?banggood\.com\//.test(link))continue;
+      var item={
+        link:link, aff:affLink(link),
+        name:L[ix.name].trim(), brand:(L[ix.brand]||'').trim(),
+        cat:(L[ix.cat]||'').trim(), wh:(L[ix.wh]||'').trim(),
+        code:(L[ix.code]||'').trim(), price:(L[ix.pe]||'').trim(),
+        img:(L[ix.img]||'').trim(), exp:(L[ix.exp]||'').trim(),
+        expKey:expKey(L[ix.exp])
+      };
+      if(!isActive(item.exp))continue;
+      ALL.push(item);
+    }
+    if(!ALL.length){ status.textContent='Aucune offre Banggood active en ce moment (le tableur ne contient pas d’expiration future dans les 45 jours). Reviens quand la prochaine vague d’offres sera publiée.'; return; }
+    var cats=[...new Set(ALL.map(function(a){return a.cat||'Autre';}))].sort();
+    var whs=[...new Set(ALL.map(function(a){return a.wh;}))].filter(Boolean).sort();
+    cat.replaceChildren(new Option('Toutes catégories',''));
+    cats.forEach(function(c){cat.add(new Option(c,c));});
+    wh.replaceChildren(new Option('Tous entrepôts',''));
+    whs.forEach(function(w){wh.add(new Option(w,w));});
+    apply();
+  })
+  .catch(function(e){
+    status.className='status err';
+    status.textContent='Impossible de lire le tableur Banggood ('+e.message+'). Vérifie que la page est ouverte sur https://dingodoronetech.eu.org (la lecture du Google Sheet est réservée à ce domaine).';
+  });
+}
+function apply(){
+  var cq=q.value.toLowerCase(), cc=cat.value, cw=wh.value;
+  shown=ALL.filter(function(a){
+    if(cc&&((a.cat||'Autre')!==cc))return false;
+    if(cw&&a.wh!==cw)return false;
+    if(cq){var h=(a.name+' '+a.brand+' '+(a.cat||'')+' '+a.code).toLowerCase(); if(h.indexOf(cq)<0)return false;}
+    return true;
+  });
+  shown.sort(function(a,b){return (a.cat||'').localeCompare(b.cat||'')||(parseFloat(a.price)||0)-(parseFloat(b.price)||0);});
+  count.textContent=shown.length+' offre(s)';
+  grid.replaceChildren();
+  shown.forEach(function(a,idx){
+    var id='i'+ALL.indexOf(a);
+    var card=document.createElement('article'); card.className='card';
+    var img=document.createElement('img'); img.loading='lazy'; img.alt='';
+    if(a.img){img.src=a.img; img.onerror=function(){img.style.display='none';};}
+    else img.remove();
+    var nm=document.createElement('div'); nm.className='name'; nm.textContent=a.name;
+    var meta=document.createElement('div'); meta.className='meta';
+    [a.brand,a.cat||'—',a.wh?('entrepôt '+a.wh):'',a.exp?('expire le '+a.exp.replace('-','/')):''].forEach(function(m){
+      if(!m)return; var c=document.createElement('span'); c.className='chip'; c.textContent=m; meta.append(c);});
+    var row=document.createElement('div'); row.className='row';
+    var code=document.createElement('span'); code.className='code'+(a.code&&a.code!=='/'?'':' none');
+    code.textContent=a.code&&a.code!=='/'?a.code:'Sans code';
+    var cp=document.createElement('button'); cp.type='button'; cp.className='mini'; cp.textContent='Copier le code';
+    cp.onclick=function(){copy(a.code,cp);};
+    var bu=document.createElement('button'); bu.type='button'; bu.className='mini'; bu.textContent='Acheter';
+    bu.onclick=function(){location.href=ORIGIN+'/go.html?u='+encodeURIComponent(a.aff);};
+    var pu=document.createElement('button'); pu.type='button'; pu.className='mini'; pu.title='Copier le lien produit (avec suivi)'; pu.textContent='Copier le lien';
+    pu.onclick=function(){copy(a.aff,pu);};
+    row.append(code,cp);
+    var row2=document.createElement('div'); row2.className='row';
+    var pr=document.createElement('span'); pr.className='price'; pr.textContent=a.price?('€ '+a.price):'';
+    row2.append(pr,bu,pu);
+    var pick=document.createElement('label'); pick.className='pick'+(sel.has(id)?' sel':'');
+    var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=sel.has(id);
+    cb.onchange=function(){ if(cb.checked)sel.add(id); else sel.delete(id); pick.classList.toggle('sel',cb.checked); updSel(); };
+    pick.append(cb,document.createTextNode(' exporter'));
+    card.append(pick,img,nm,meta,row,row2);
+    card.setAttribute('data-id',id);
+    grid.append(card);
+  });
+  updSel();
+}
+function updSel(){
+  $('exportbar').hidden=sel.size===0;
+  $('selcount').textContent=sel.size;
+}
+function copy(text,el){
+  function done(){ if(el){var o=el.textContent; el.textContent='Copié ✓'; setTimeout(function(){el.textContent=o;},1500);} }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,done); }
+  else{ var ta=document.createElement('textarea'); ta.value=text; document.body.append(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+}
+$('export').onclick=function(){
+  var items=ALL.filter(function(a){return sel.has('i'+ALL.indexOf(a));});
+  if(!items.length)return;
+  if(items.length>8){alert('Maximum 8 produits par bon plan (limite de l’éditeur). Décoche des cases pour rester à 8 ou moins.');return;}
+  var exp=items[0].exp;
+  var txt='Bon Plan Banggood (expire le '+exp.replace('-','/')+')\n';
+  items.forEach(function(a,i){
+    txt+=(i+1)+') '+(a.brand? a.brand+' ':'')+a.name.slice(0,70)+(a.code&&a.code!=='/'?' — code '+a.code:'')+(a.price?' à '+a.price+'€':'')+'\n'+a.aff+'\n';
+  });
+  copy(txt.trim());
+  $('status').className='status'; $('status').textContent='Texte copié : colle-le dans l’éditeur → onglet « Mon bon plan » (onglet "Bons plans" de /editeur/), coche "Publier", et les photos seront récupérées automatiquement.';
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+q.oninput=apply; cat.onchange=apply; wh.onchange=apply;
+$('refresh').onclick=load;
+load();
+})();
+</script>
+</body>
+</html>
