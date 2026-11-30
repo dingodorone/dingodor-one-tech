@@ -120,10 +120,12 @@ function load(){
   status.className='status'; status.textContent='Chargement des bons plans Banggood…'; grid.replaceChildren();
   fetch('data/banggood-deals.json',{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.json(); })
   .then(function(data){
-    ALL=(data.deals||[]).map(function(d){
+    var items=(data.deals||[]).map(function(d){
       return { pid:(d.k||''), link:d.l||'', aff:d.a||affLink(d.l), name:d.n||'', brand:d.b||'',
                cat:d.c||'', wh:d.w||'', code:d.d||'', price:d.p||'', img:d.i||'', exp:d.e||'' };
     });
+    // securite : meme si le JSON est un peu ancien, n'afficher que les offres non expirees
+    ALL=items.filter(function(a){return !a.exp||isActive(a.exp);});
     if(!ALL.length){ status.textContent='Aucune offre Banggood active en ce moment. Reviens quand la prochaine vague d’offres sera publiée.'; return; }
     var cats=[...new Set(ALL.map(function(a){return a.cat||'Autre';}))].sort();
     var whs=[...new Set(ALL.map(function(a){return a.wh;}))].filter(Boolean).sort();
