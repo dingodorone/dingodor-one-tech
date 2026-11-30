@@ -60,7 +60,7 @@ def main():
         elif key == 'Link': ix['link'] = i
         elif key.startswith('CouponCode'): ix['code'] = i
         elif key == 'CouponPrice€': ix['pe'] = i
-        elif key == 'ImageLink': ix['img'] = i
+        elif key.lower() == 'imagelink': ix['img'] = i
     for need in ('name', 'link', 'pe'):
         if need not in ix:
             sys.exit('Colonne requise introuvable : ' + need)
