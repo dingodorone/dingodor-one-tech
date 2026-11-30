@@ -97,15 +97,19 @@ function csvParse(txt){
   if(row.length)rows.push(row);
   return rows;
 }
-function expKey(v){ // "11-30" -> mois*31+jour
-  var m=/^(\d{1,2})-(\d{1,2})$/.exec(String(v).trim());
+function expKey(v){ // "11-30" ou "11/30" -> mois*31+jour
+  var m=/^(\d{1,2})[-/.](\d{1,2})/.exec(String(v).trim());
   return m?( +m[1]*31 + +m[2] ) : null;
 }
-function isActive(v){
-  var e=expKey(v); if(e===null)return false;
+function mod373(x){ return x<0 ? ((x%373)+373) : (x%373); }
+function isActiveWave(upd, exp){
   var now=new Date(), t=(now.getMonth()+1)*31+now.getDate();
-  var delta=(e-t)%373; if(delta<0)delta+=373;
-  return delta<=45; // expiré aujourd'hui ou dans < 45 jours
+  var E=expKey(exp), U=expKey(upd);
+  if(E===null) return false;
+  if(U===null) return mod373(E-t)<=186;
+  var D=mod373(E-U);
+  if(D===0) return mod373(E-t)===0;
+  return D<=300 && mod373(t-U)<=D;
 }
 function affLink(u){
   var base=u.replace(/[?&](sca_ref|p|last_spm)=[^&]*/g,'');
@@ -121,11 +125,11 @@ function load(){
   fetch('data/banggood-deals.json',{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.json(); })
   .then(function(data){
     var items=(data.deals||[]).map(function(d){
-      return { pid:(d.k||''), link:d.l||'', aff:d.a||affLink(d.l), name:d.n||'', brand:d.b||'',
-               cat:d.c||'', wh:d.w||'', code:d.d||'', price:d.p||'', img:d.i||'', exp:d.e||'' };
+      return { pid:(d.k||''), link:(d.l||''), aff:(d.a||''), name:d.n||'', brand:d.b||'',
+               cat:d.c||'', wh:d.w||'', code:d.d||'', price:d.p||'', img:d.i||'', exp:d.e||'', upd:d.u||'' };
     });
-    // securite : meme si le JSON est un peu ancien, n'afficher que les offres non expirees
-    ALL=items.filter(function(a){return !a.exp||isActive(a.exp);});
+    // securite : meme si le JSON est un peu ancien, n'afficher que les vagues qui couvrent aujourd'hui
+    ALL=items.filter(function(a){return a.exp?isActiveWave(a.upd,a.exp):false;});
     if(!ALL.length){ status.textContent='Aucune offre Banggood active en ce moment. Reviens quand la prochaine vague d’offres sera publiée.'; return; }
     var cats=[...new Set(ALL.map(function(a){return a.cat||'Autre';}))].sort();
     var whs=[...new Set(ALL.map(function(a){return a.wh;}))].filter(Boolean).sort();
