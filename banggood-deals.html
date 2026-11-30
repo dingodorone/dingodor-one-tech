@@ -64,14 +64,14 @@ button{cursor:pointer}
 <span class="count" id="count"></span>
 <button class="btn ghost" id="refresh" type="button">Rafraîchir</button>
 </div>
-<div id="status" class="status">Chargement du tableur Banggood…</div>
+<div id="status" class="status">Chargement des bons plans Banggood…</div>
 <div class="grid" id="grid"></div>
 <div class="exportbar" hidden id="exportbar">
 <span class="n"><span id="selcount">0</span> produit(s) sélectionné(s)</span>
 <button class="btn" id="export" type="button">Copier dans mon éditeur (bon plan)</button>
 <span style="font-size:.72rem;color:var(--muted)">L'exporter copie le texte prêt à coller dans l'éditeur → onglet « Bon plan » (max 8 liens).</span>
 </div>
-<p id="ownote" hidden style="font-size:.78rem;color:var(--muted);margin-top:14px">Mode propriétaire actif (boutons d'export visibles). Pour les visiteurs, la même page s'ouvre sans le paramètre <code>owner=1</code> : les cases d'export sont masquées mais les codes, prix et boutons « Acheter » restent consultables. La liste est régénérée chaque soir depuis le tableur Banggood ; le bouton « Rafraîchir » recharge la dernière version.</p>
+<p id="ownote" hidden style="font-size:.78rem;color:var(--muted);margin-top:14px">Mode propriétaire actif : les cases d’export et le bouton « Copier dans mon éditeur » sont visibles. Les visiteurs (même page sans le paramètre <code>owner=1</code>) voient les offres, codes et boutons, sans ces outils. La liste est rafraîchie automatiquement par le site.</p>
 </div>
 <script>
 (function(){
