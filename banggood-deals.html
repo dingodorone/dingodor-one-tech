@@ -137,6 +137,7 @@ function load(){
       var link=normalize(L[ix.link].trim());
       if(!/^https:\/\/(www\.)?banggood\.com\//.test(link))continue;
       var item={
+        pid:(L[ix.pid]||'').trim(),
         link:link, aff:affLink(link),
         name:L[ix.name].trim(), brand:(L[ix.brand]||'').trim(),
         cat:(L[ix.cat]||'').trim(), wh:(L[ix.wh]||'').trim(),
@@ -148,6 +149,10 @@ function load(){
       ALL.push(item);
     }
     if(!ALL.length){ status.textContent='Aucune offre Banggood active en ce moment (le tableur ne contient pas d’expiration future dans les 45 jours). Reviens quand la prochaine vague d’offres sera publiée.'; return; }
+    // dedoublonner les offres repetees (meme produit + meme prix + meme entrepot)
+    var seen=new Set();
+    ALL=ALL.filter(function(a){var k=a.pid+'|'+a.price+'|'+a.wh; if(seen.has(k))return false; seen.add(k); return true;});
+    status.textContent='';
     var cats=[...new Set(ALL.map(function(a){return a.cat||'Autre';}))].sort();
     var whs=[...new Set(ALL.map(function(a){return a.wh;}))].filter(Boolean).sort();
     cat.replaceChildren(new Option('Toutes catégories',''));
