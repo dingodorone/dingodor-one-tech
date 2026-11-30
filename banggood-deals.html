@@ -71,12 +71,13 @@ button{cursor:pointer}
 <button class="btn" id="export" type="button">Copier dans mon éditeur (bon plan)</button>
 <span style="font-size:.72rem;color:var(--muted)">L'exporter copie le texte prêt à coller dans l'éditeur → onglet « Bon plan » (max 8 liens).</span>
 </div>
+<p id="ownote" hidden style="font-size:.78rem;color:var(--muted);margin-top:14px">Mode propriétaire actif (boutons d'export visibles). Pour les visiteurs, la même page s'ouvre sans le paramètre <code>owner=1</code> : les cases d'export sont masquées mais les codes, prix et boutons « Acheter » restent consultables. La liste est régénérée chaque soir depuis le tableur Banggood ; le bouton « Rafraîchir » recharge la dernière version.</p>
 </div>
 <script>
 (function(){
 'use strict';
-var SHEET='https://docs.google.com/spreadsheets/d/1h3a8-ThxKbO5MNv2EqDbmVLaNGXpNil9iJ1pZiI1pfg/gviz/tq?tqx=out:csv&gid=825289016';
 var AFF='DKGypeS838', ORIGIN='https://dingodoronetech.eu.org';
+var OWNER=location.search.indexOf('owner=1')>=0;
 var $=function(id){return document.getElementById(id)};
 var status=$('status'), grid=$('grid'), q=$('q'), cat=$('cat'), wh=$('wh'), count=$('count');
 var ALL=[], shown=[], sel=new Set();
@@ -116,54 +117,34 @@ function normalize(u){ // liens www.banggood.com/fr/ -> www.banggood.com
   return u.replace('https://www.banggood.com/fr/','https://www.banggood.com/');
 }
 function load(){
-  status.className='status'; status.textContent='Chargement du tableur Banggood…'; grid.replaceChildren();
-  fetch(SHEET,{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.text(); })
-  .then(function(txt){
-    var rows=csvParse(txt); if(rows.length<2)throw new Error('feuille vide');
-    var head=rows[0].map(function(h){return h.replace(/\s+/g,' ').trim();});
-    var ix={}; head.forEach(function(h,i){
-      var key=h.replace(/[^A-Za-z€]/g,'');
-      if(/^ExpiryDate$/.test(key))ix.exp=i; else if(/^Update$/.test(key))ix.upd=i;
-      else if(/^Category$/.test(key))ix.cat=i; else if(/^Brand$/.test(key))ix.brand=i;
-      else if(/^Warehouse$/.test(key))ix.wh=i; else if(/^ProductID$/.test(key))ix.pid=i;
-      else if(/^ProductName/.test(key))ix.name=i; else if(/^Link$/.test(key))ix.link=i;
-      else if(/^CouponCode/.test(key))ix.code=i; else if(/^CouponPrice€$/.test(key))ix.pe=i;
-      else if(/^CouponPrice\$$/.test(key))ix.usd=i; else if(/^ImageLink$/.test(key))ix.img=i;
+  status.className='status'; status.textContent='Chargement des bons plans Banggood…'; grid.replaceChildren();
+  fetch('data/banggood-deals.json',{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.json(); })
+  .then(function(data){
+    ALL=(data.deals||[]).map(function(d){
+      return { pid:(d.k||''), link:d.l||'', aff:d.a||affLink(d.l), name:d.n||'', brand:d.b||'',
+               cat:d.c||'', wh:d.w||'', code:d.d||'', price:d.p||'', img:d.i||'', exp:d.e||'' };
     });
-    if(ix.link===undefined||ix.name===undefined)throw new Error('entêtes non reconnues (colonne Link ?)');
-    ALL=[];
-    for(var r=1;r<rows.length;r++){
-      var L=rows[r]; if(!L[ix.link])continue;
-      var link=normalize(L[ix.link].trim());
-      if(!/^https:\/\/(www\.)?banggood\.com\//.test(link))continue;
-      var item={
-        pid:(L[ix.pid]||'').trim(),
-        link:link, aff:affLink(link),
-        name:L[ix.name].trim(), brand:(L[ix.brand]||'').trim(),
-        cat:(L[ix.cat]||'').trim(), wh:(L[ix.wh]||'').trim(),
-        code:(L[ix.code]||'').trim(), price:(L[ix.pe]||'').trim(),
-        img:(L[ix.img]||'').trim(), exp:(L[ix.exp]||'').trim(),
-        expKey:expKey(L[ix.exp])
-      };
-      if(!isActive(item.exp))continue;
-      ALL.push(item);
-    }
-    if(!ALL.length){ status.textContent='Aucune offre Banggood active en ce moment (le tableur ne contient pas d’expiration future dans les 45 jours). Reviens quand la prochaine vague d’offres sera publiée.'; return; }
-    // dedoublonner les offres repetees (meme produit + meme prix + meme entrepot)
-    var seen=new Set();
-    ALL=ALL.filter(function(a){var k=a.pid+'|'+a.price+'|'+a.wh; if(seen.has(k))return false; seen.add(k); return true;});
-    status.textContent='';
+    if(!ALL.length){ status.textContent='Aucune offre Banggood active en ce moment. Reviens quand la prochaine vague d’offres sera publiée.'; return; }
     var cats=[...new Set(ALL.map(function(a){return a.cat||'Autre';}))].sort();
     var whs=[...new Set(ALL.map(function(a){return a.wh;}))].filter(Boolean).sort();
     cat.replaceChildren(new Option('Toutes catégories',''));
     cats.forEach(function(c){cat.add(new Option(c,c));});
     wh.replaceChildren(new Option('Tous entrepôts',''));
     whs.forEach(function(w){wh.add(new Option(w,w));});
+    if(OWNER){
+      $('exportbar').hidden=false;
+      $('ownote').hidden=false;
+    } else {
+      document.querySelectorAll('.pick').forEach(function(p){p.style.display='none';});
+      var eb=$('exportbar'); eb.hidden=true;
+      $('refresh').style.display='none';
+    }
+    status.textContent='';
     apply();
   })
   .catch(function(e){
     status.className='status err';
-    status.textContent='Impossible de lire le tableur Banggood ('+e.message+'). Vérifie que la page est ouverte sur https://dingodoronetech.eu.org (la lecture du Google Sheet est réservée à ce domaine).';
+    status.textContent='Impossible de charger la liste des bons plans ('+e.message+'). Rechargez la page dans quelques instants.';
   });
 }
 function apply(){
