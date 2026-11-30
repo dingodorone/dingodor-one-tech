@@ -7,7 +7,9 @@ import csv, io, re, json, urllib.request, datetime, sys
 
 SHEET = ('https://docs.google.com/spreadsheets/d/'
          '1h3a8-ThxKbO5MNv2EqDbmVLaNGXpNil9iJ1pZiI1pfg/gviz/tq?tqx=out:csv&gid=825289016')
-AFF = 'DKGypeS838'          # ID de suivi Banggood (liens /custlink/DKGypeS838)
+# Token de compte affiliate stable (le "p" est identique sur tous les liens de l'utilisateur ;
+# le "custlinkid" varie par lien promo, il n'est donc PAS généralisé).
+AFF = 'p=7L20141522745201504G'
 OUT = 'data/banggood-deals.json'
 
 today = datetime.date.today()
@@ -37,9 +39,9 @@ def normalize(u):
     return u.replace('https://www.banggood.com/fr/', 'https://www.banggood.com/')
 
 def afflink(u):
-    base = re.sub(r'[?&]sca_ref=[^&]*', '', u)
+    base = re.sub(r'[?&](sca_ref|p|last_spm)=[^&]*', '', u)
     base = re.sub(r'[?&]$', '', base)
-    return base + ('&' if '?' in base else '?') + 'sca_ref=' + AFF
+    return base + ('&' if '?' in base else '?') + AFF
 
 def main():
     req = urllib.request.Request(SHEET, headers={'User-Agent': 'Mozilla/5.0'})
