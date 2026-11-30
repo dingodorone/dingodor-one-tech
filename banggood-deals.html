@@ -135,9 +135,11 @@ function load(){
       $('exportbar').hidden=false;
       $('ownote').hidden=false;
     } else {
-      document.querySelectorAll('.pick').forEach(function(p){p.style.display='none';});
       var eb=$('exportbar'); eb.hidden=true;
       $('refresh').style.display='none';
+      var pickStyle=document.createElement('style');
+      pickStyle.textContent='.pick{display:none!important}';
+      document.head.append(pickStyle);
     }
     status.textContent='';
     apply();
