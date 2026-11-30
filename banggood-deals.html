@@ -76,7 +76,7 @@ button{cursor:pointer}
 <script>
 (function(){
 'use strict';
-var AFF='DKGypeS838', ORIGIN='https://dingodoronetech.eu.org';
+var AFF='p=7L20141522745201504G', ORIGIN='https://dingodoronetech.eu.org';
 var OWNER=location.search.indexOf('owner=1')>=0;
 var $=function(id){return document.getElementById(id)};
 var status=$('status'), grid=$('grid'), q=$('q'), cat=$('cat'), wh=$('wh'), count=$('count');
@@ -108,10 +108,10 @@ function isActive(v){
   return delta<=45; // expiré aujourd'hui ou dans < 45 jours
 }
 function affLink(u){
-  var base=u.replace(/[?&]sca_ref=[^&]*/,'');
+  var base=u.replace(/[?&](sca_ref|p|last_spm)=[^&]*/g,'');
   if(/[?&]$/.test(base))base=base.replace(/[?&]$/,'');
   var sep=base.indexOf('?')>=0?'&':'?';
-  return base+sep+'sca_ref='+AFF;
+  return base+sep+AFF;
 }
 function normalize(u){ // liens www.banggood.com/fr/ -> www.banggood.com
   return u.replace('https://www.banggood.com/fr/','https://www.banggood.com/');
