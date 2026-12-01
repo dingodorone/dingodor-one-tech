@@ -143,8 +143,10 @@ body.custom-landing{background:radial-gradient(circle at 80% 5%,#0d3451 0,transp
 .page-hero h1{letter-spacing:-.02em}
 .page-hero p{color:#54636f}
 @media(min-width:801px){
-.site-header nav{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
-.site-header nav a{color:#cbd7e5;text-decoration:none;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;line-height:1.15;white-space:nowrap;transition:color .15s,background .15s}
+.site-header{height:auto;min-height:76px}
+.site-header nav{display:flex;gap:5px;align-items:center;margin-left:auto;flex-wrap:wrap;row-gap:2px}
+.site-header nav a{color:#cbd7e5;text-decoration:none;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:999px;line-height:1.15;white-space:nowrap;transition:color .15s,background .15s}
 .site-header nav a:hover{color:#fff;background:#ffffff14}
 .site-header nav a[aria-current]{color:#07111f;background:var(--cyan);font-weight:800}
+.site-header nav #dingodor-translate{margin-left:2px}
 }
