@@ -150,3 +150,10 @@ body.custom-landing{background:radial-gradient(circle at 80% 5%,#0d3451 0,transp
 .site-header nav a[aria-current]{color:#07111f;background:var(--cyan);font-weight:800}
 .site-header nav #dingodor-translate{margin-left:2px}
 }
+
+/* Menu desktop : une seule ligne (padding reduit + pastilles compactes). */
+@media(min-width:801px){
+.site-header{padding:0 max(24px,calc((100vw - 1460px)/2))}
+.site-header nav{gap:4px}
+.site-header nav a{font-size:.8rem;padding:6px 12px}
+}
