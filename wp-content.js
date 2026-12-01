@@ -376,7 +376,7 @@ function menu() {
 
     dealsLink.href = '/bons-plans.html';
 
-    dealsLink.textContent = 'Bon plan du jour';
+    dealsLink.textContent = 'Bons plans';
 
     nav.querySelector('a[href="articles.html"], a[href="/articles.html"]')?.after(dealsLink);
 
@@ -387,7 +387,7 @@ function menu() {
 
     dingoLink.href = '/deal-special-dingo.html';
 
-    dingoLink.textContent = 'Deal spécial Dingo';
+    dingoLink.textContent = 'Deal Dingo';
 
     const dingoAnchor = nav.querySelector('a[href*="code-promo"]') || nav.querySelector('a[href="articles.html"], a[href="/articles.html"]');
 
