@@ -131,3 +131,20 @@ body.custom-landing{background:radial-gradient(circle at 80% 5%,#0d3451 0,transp
 }
 
 .comment-text{white-space:pre-wrap;overflow-wrap:anywhere}.comment-owner-reply{margin:18px 0 0 18px;padding:16px;border-left:3px solid #2563eb;background:#f0f6ff;border-radius:8px}.comment-owner-reply strong{display:block;margin-bottom:8px}.comment-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0}.comments-more[hidden]{display:none}.comments-more{margin:16px 0;padding:12px 18px;border-radius:8px;cursor:pointer}
+
+/* ===== Onglets & hero : style soigne (pastilles + badge) ===== */
+.d1-translate-trigger{border:0;background:#ffffff18;color:#dbe7f3;font:600 .85rem Manrope,system-ui,sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s}
+.d1-translate-trigger:hover{background:#ffffff2b}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#0a8090;font-weight:800;letter-spacing:.13em;font-size:.72rem;text-transform:uppercase;background:#08788714;border:1px solid #08788730;padding:7px 14px;border-radius:999px;margin:0 0 .4rem}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px #00c8d726;flex:none}
+.page-hero{position:relative;padding:60px 0 28px}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 8%,#00c8d718,transparent 26%),radial-gradient(circle at 92% 4%,#0c78ff14,transparent 24%);pointer-events:none}
+.page-hero>*{position:relative}
+.page-hero h1{letter-spacing:-.02em}
+.page-hero p{color:#54636f}
+@media(min-width:801px){
+.site-header nav{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.site-header nav a{color:#cbd7e5;text-decoration:none;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;line-height:1.15;white-space:nowrap;transition:color .15s,background .15s}
+.site-header nav a:hover{color:#fff;background:#ffffff14}
+.site-header nav a[aria-current]{color:#07111f;background:var(--cyan);font-weight:800}
+}
