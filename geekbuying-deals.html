@@ -127,7 +127,10 @@ function load(){
     status.textContent='Impossible de charger la liste des bons plans ('+e.message+'). Rechargez la page dans quelques instants.';
   });
 }
-function fmtDate(iso){ return iso ? iso.replace(/-/g,'/') : ''; }
+function fmtDate(iso){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(iso);
+  return m ? m[3]+'/'+m[2]+'/'+m[1] : (iso ? iso.replace(/-/g,'/') : '');
+}
 function apply(){
   var cq=q.value.toLowerCase(), cc=cat.value, cw=wh.value;
   shown=ALL.filter(function(a){
