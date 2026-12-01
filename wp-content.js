@@ -396,6 +396,20 @@ function menu() {
 
   }
 
+  if (!nav.querySelector('a[href="geekbuying-deals.html"], a[href="/geekbuying-deals.html"]')) {
+
+    const gkbLink = document.createElement('a');
+
+    gkbLink.href = '/geekbuying-deals.html';
+
+    gkbLink.textContent = 'Bons plans GeekBuying';
+
+    const gkbAnchor = nav.querySelector('a[href="banggood-deals.html"], a[href="/banggood-deals.html"]') || nav.querySelector('a[href*="code-promo"]');
+
+    if (gkbAnchor) gkbAnchor.after(gkbLink); else nav.append(gkbLink);
+
+  }
+
   button.addEventListener('click', () => {
 
     const open = nav.classList.toggle('open');
