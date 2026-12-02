@@ -6042,6 +6042,7 @@ function card(d){
     var fb=function(){var ta=document.createElement('textarea');ta.value=val;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(function(){done();},function(){fb();done();});}else{fb();done();}
   });
+  cd.appendChild(cb);
   c.appendChild(cd);
 }
   var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:6px';
