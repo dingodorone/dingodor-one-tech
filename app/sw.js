@@ -1,5 +1,5 @@
 importScripts('/webpushr-worker.js?v=1');
-const CACHE = 'dingodor-v55-dingo';
+const CACHE = 'dingodor-v56-appsync';
 
 const ASSETS = [
 
@@ -70,7 +70,10 @@ self.addEventListener('fetch', e => {
 
     url.pathname.endsWith('/data/published-posts.json') ||
 
-    url.pathname.endsWith('/data/bons-plans.json');
+    url.pathname.endsWith('/data/bons-plans.json') ||
+    url.pathname.endsWith('/data/banggood-deals.json') ||
+    url.pathname.endsWith('/data/geekbuying-deals.json') ||
+    url.pathname.endsWith('/deal-special-dingo.html');
 
 
 
