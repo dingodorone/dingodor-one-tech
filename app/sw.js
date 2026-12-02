@@ -1,5 +1,5 @@
 importScripts('/webpushr-worker.js?v=1');
-const CACHE = 'dingodor-v59-soutientop';
+const CACHE = 'dingodor-v60-belltop';
 
 const ASSETS = [
 
