@@ -6023,7 +6023,27 @@ function card(d){
   c.style.cssText='display:flex;flex-direction:column;gap:6px;background:#0e1b30;border:1px solid #1e3a5c;border-radius:12px;padding:10px;overflow:hidden';
   if(d.img){var im=document.createElement('img');im.src=d.img;im.loading='lazy';im.style.cssText='width:100%;height:110px;object-fit:contain;background:#0b1830;border-radius:8px';im.onerror=function(){im.remove();};c.appendChild(im);}
   var nm=document.createElement('div');nm.textContent=d.name||'';nm.style.cssText='font-weight:700;font-size:.8rem;line-height:1.3;min-height:2.2em';c.appendChild(nm);
-  if(d.code){var cd=document.createElement('div');cd.textContent='Code : '+d.code;cd.style.cssText='font-weight:800;color:#37d6a0;font-size:.78rem';c.appendChild(cd);}
+  if(d.code){
+  var cd=document.createElement('div');
+  cd.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+  var cs=document.createElement('span');cs.textContent='Code : '+d.code;cs.style.cssText='font-weight:800;color:#37d6a0;font-size:.78rem';cd.appendChild(cs);
+  var cb=document.createElement('button');
+  cb.type='button';cb.textContent='Copier';
+  cb.setAttribute('aria-label','Copier le code '+d.code);
+  cb.style.cssText='min-height:30px;padding:5px 12px;border-radius:999px;border:1px solid #37d6a0;background:#0c2e26;color:#37d6a0;font:800 .7rem system-ui,sans-serif;cursor:pointer';
+  cb.addEventListener('click',function(){
+    var val=String(d.code);
+    var done=function(){
+      cb.textContent='Copié \u2713';
+      cb.style.background='#37d6a0';cb.style.color='#05202b';cb.style.borderColor='#37d6a0';
+      if(typeof showToast==='function'){showToast('Code « '+val+' » copié !');}
+      setTimeout(function(){cb.textContent='Copier';cb.style.background='#0c2e26';cb.style.color='#37d6a0';cb.style.borderColor='#37d6a0';},1500);
+    };
+    var fb=function(){var ta=document.createElement('textarea');ta.value=val;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(function(){done();},function(){fb();done();});}else{fb();done();}
+  });
+  c.appendChild(cd);
+}
   var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:6px';
   if(d.price){var pr=document.createElement('span');pr.textContent='\u20ac '+d.price;pr.style.cssText='font-weight:800;color:#37d6a0;font-size:.85rem';row.appendChild(pr);}
   var bu=document.createElement('a');bu.textContent='Acheter';bu.href='/go.html?u='+encodeURIComponent(d.aff||'');bu.target='_blank';bu.rel='noopener';bu.style.cssText='margin-left:auto;font-weight:700;font-size:.76rem;color:#4db8ff;text-decoration:none';row.appendChild(bu);
