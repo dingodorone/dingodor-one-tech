@@ -2243,6 +2243,35 @@
 
 
 
+<style>
+/* Bouton Soutien (deplace en haut, a gauche du bouton Languages). */
+.d1-soutien-btn{margin-right:8px;border:1px solid rgba(255,107,143,.45);background:#2a141f;color:#ff9fb6;border-radius:999px;padding:10px 15px;font:700 14px system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.d1-soutien-btn:hover{background:#3a1c2b}
+.notification-permission-active #dingodor-translate .d1-soutien-btn{visibility:visible}
+@media(max-width:520px){.d1-soutien-btn{padding:9px 12px;font-size:13px;margin-right:6px}}
+</style>
+<script>
+(function(){
+'use strict';
+function mk(){
+  var b=document.createElement('button');
+  b.type='button';b.className='d1-soutien-btn';
+  b.innerHTML='\u2665 Soutien';
+  b.setAttribute('aria-label','Soutien le blog');
+  b.addEventListener('click',function(){switchSection('about');});
+  return b;
+}
+function place(){
+  if(document.querySelector('.d1-soutien-btn'))return;
+  var host=document.getElementById('dingodor-translate');
+  var b=mk();
+  if(host){host.insertBefore(b,host.firstChild);}
+  else{var hd=document.querySelector('header');if(hd)hd.appendChild(b);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
+})();
+</script>
+
 <!-- BOTTOM NAV -->
 
 <nav class="bottom-nav">
@@ -2296,14 +2325,6 @@
     <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><line x1="12" y1="12" x2="12" y2="16"/><circle cx="12" cy="12" r="1"/></svg>
 
     <span>Radio</span>
-
-  </button>
-
-  <button class="nav-item" id="nav-about" onclick="switchSection('about')">
-
-    <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-
-    <span style="color:#ff6b8f;font-weight:700">♥ Soutien</span>
 
   </button>
 
