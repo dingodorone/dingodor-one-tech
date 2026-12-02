@@ -1871,6 +1871,7 @@
   <button class="tab" onclick="switchTab('bons-plans', this)">Bons plans</button>
 
   <button class="tab" onclick="switchTab('promos', this)">Codes promo</button>
+  <button class="tab" onclick="switchTab('deal-dingo', this)">Deal Dingo</button>
 
   <button class="tab" onclick="switchTab('occasion', this)">Occasions</button>
   <button class="tab" onclick="switchTab('partenaires', this)">Partenaires</button>
@@ -1985,6 +1986,18 @@
 
   <p class="app-deals-note">Certains liens sont affiliés : une commission peut soutenir Dingodor sans augmenter ton prix.</p>
 
+</div>
+
+<div class="section" id="sec-deal-dingo">
+  <div class="hero"><div class="hero-label">🛍️ Deal Dingo</div><h2>Deal Dingo</h2><p>Les codes et bons plans de mes 2 boutiques. Le code s'applique \u00e0 la caisse. Mis \u00e0 jour chaque jour.</p></div>
+  <div id="dingo-shops" style="display:flex;gap:8px;flex-wrap:wrap;padding:4px 16px 10px">
+    <button class="tab active" data-dshop="all" onclick="filterDingo('all',this)">Toutes</button>
+    <button class="tab" data-dshop="banggood" onclick="filterDingo('banggood',this)">Banggood</button>
+    <button class="tab" data-dshop="geekbuying" onclick="filterDingo('geekbuying',this)">GeekBuying</button>
+  </div>
+  <div id="dingo-status" role="status">Chargement des offres\u2026</div>
+  <div id="dingo-feed" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:4px 16px 14px"></div>
+  <div style="padding:6px 16px 18px"><a class="app-dingo-link" href="/deal-special-dingo.html" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:#14243d;border:1px solid #1e3a5c;border-radius:14px;color:#df8a5c;text-decoration:none;font-weight:700">Voir la page Deal Dingo compl\u00e8te \u2192</a></div>
 </div>
 
 <div class="section" id="sec-promos">
@@ -2253,6 +2266,10 @@
 
     <span>Bons plans</span>
 
+  </button>
+  <button class="nav-item" id="nav-deal-dingo" onclick="switchSection('deal-dingo')">
+    <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span>Deal Dingo</span>
   </button>
 
   <button class="nav-item" id="nav-promos" onclick="switchSection('promos')">
@@ -5958,6 +5975,53 @@ if ('serviceWorker' in navigator) {
 
 
 
+
+<script>
+(function(){
+'use strict';
+if(window._dingoLoaded) return; window._dingoLoaded=true;
+var _dingoAll=[], _dingoShop='all';
+function filterDingo(shop,btn){_dingoShop=shop;document.querySelectorAll('#dingo-shops .tab').forEach(function(t){t.classList.toggle('active',t===btn);});renderDingo();}
+window.filterDingo=filterDingo;
+function ek(v){var m=/^(\d{1,2})[-/.](\d{1,2})/.exec(String(v).trim());return m?(+m[1]*31+ +m[2]):null;}
+function mod373(x){return x<0?((x%373)+373):(x%373);}
+function dingoValid(a){
+  if(a.shop==='banggood'){var now=new Date(),t=(now.getMonth()+1)*31+now.getDate(),E=ek(a.exp),U=ek(a.upd);if(E===null)return false;if(U===null)return mod373(E-t)<=186;var D=mod373(E-U);if(D===0)return mod373(E-t)===0;return D<=300&&mod373(t-U)<=D;}
+  var iso=new Date().toISOString().slice(0,10);return a.exp?(a.exp>=iso):false;
+}
+function norm(raw,shop){return (raw.deals||[]).map(function(d){return shop==='banggood'
+  ?{shop:shop,name:d.n,code:d.d,price:d.p,img:d.i,aff:d.a,exp:d.e,upd:d.u}
+  :{shop:shop,name:d.n,code:d.d,price:(d.cp||d.p),img:d.i,aff:d.a,exp:d.e};});}
+function card(d){
+  var c=document.createElement('div');
+  c.style.cssText='display:flex;flex-direction:column;gap:6px;background:#0e1b30;border:1px solid #1e3a5c;border-radius:12px;padding:10px;overflow:hidden';
+  if(d.img){var im=document.createElement('img');im.src=d.img;im.loading='lazy';im.style.cssText='width:100%;height:110px;object-fit:contain;background:#0b1830;border-radius:8px';im.onerror=function(){im.remove();};c.appendChild(im);}
+  var nm=document.createElement('div');nm.textContent=d.name||'';nm.style.cssText='font-weight:700;font-size:.8rem;line-height:1.3;min-height:2.2em';c.appendChild(nm);
+  if(d.code){var cd=document.createElement('div');cd.textContent='Code : '+d.code;cd.style.cssText='font-weight:800;color:#37d6a0;font-size:.78rem';c.appendChild(cd);}
+  var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:6px';
+  if(d.price){var pr=document.createElement('span');pr.textContent='\u20ac '+d.price;pr.style.cssText='font-weight:800;color:#37d6a0;font-size:.85rem';row.appendChild(pr);}
+  var bu=document.createElement('a');bu.textContent='Acheter';bu.href='/go.html?u='+encodeURIComponent(d.aff||'');bu.target='_blank';bu.rel='noopener';bu.style.cssText='margin-left:auto;font-weight:700;font-size:.76rem;color:#4db8ff;text-decoration:none';row.appendChild(bu);
+  c.appendChild(row);return c;
+}
+function renderDingo(){
+  var feed=document.getElementById('dingo-feed'), st=document.getElementById('dingo-status');
+  var items=_dingoAll.filter(function(a){return _dingoShop==='all'||a.shop===_dingoShop;});
+  feed.innerHTML='';st.textContent=items.length+' offre(s)'+(_dingoShop!=='all'?' '+_dingoShop:'');
+  items.slice(0,30).forEach(function(a){feed.appendChild(card(a));});
+}
+function loadDingo(){
+  Promise.all([
+    fetch('/data/banggood-deals.json',{cache:'no-store'}).then(function(r){return r.json();}),
+    fetch('/data/geekbuying-deals.json',{cache:'no-store'}).then(function(r){return r.json();})
+  ]).then(function(arr){
+    _dingoAll=norm(arr[0],'banggood').concat(norm(arr[1],'geekbuying'));
+    _dingoAll=_dingoAll.filter(dingoValid);
+    renderDingo();
+  }).catch(function(){document.getElementById('dingo-status').textContent='Impossible de charger les offres.';});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadDingo);else loadDingo();
+})();
+</script>
 
 <script src="/deal-view.js?v=4-go"></script><script src="bons-plans.js?v=6-expire"></script>
 
