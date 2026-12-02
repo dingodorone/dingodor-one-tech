@@ -1784,7 +1784,10 @@
 
 
 
-  @media(min-width:700px) {
+  /* Cloche Webpushr : au-dessus de la barre du bas sur tous les ecrans, a gauche, sans chevaucher les boutons de navigation. */
+#webpushr-bell-optin,#webpushr-notification-card-wrapper{position:fixed !important;bottom:calc(100px + env(safe-area-inset-bottom)) !important;left:12px !important;right:auto !important;z-index:240 !important}
+
+@media(min-width:700px) {
 
     body { max-width:1040px; }
 
@@ -1795,9 +1798,6 @@
     .articles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 
     .bottom-nav { max-width:520px; }
-    /* Repositionner le bouton-cloche Webpushr au-dessus de la barre du bas (ne plus chevaucher Soutien). */
-    #webpushr-bell-optin, #webpushr-notification-card-wrapper { position: fixed !important; bottom: calc(96px + env(safe-area-inset-bottom)) !important; z-index: 240 !important; }
-    #webpushr-bell-optin { left: auto !important; right: 12px !important; }
 
   }
 
