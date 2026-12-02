@@ -1,5 +1,5 @@
 importScripts('/webpushr-worker.js?v=1');
-const CACHE = 'dingodor-v66-copyfix';
+const CACHE = 'dingodor-v67-promo-order';
 
 const ASSETS = [
 
