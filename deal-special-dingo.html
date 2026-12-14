@@ -71,6 +71,10 @@ button{cursor:pointer}
 .status{color:var(--muted);font-size:.9rem;padding:20px 4px}
 .err{color:#ff8f8f}
 @media (max-width:560px){.card img{height:130px}}
+.backtop{position:fixed;right:22px;bottom:22px;z-index:50;width:44px;height:44px;display:none;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:#0b1830;color:var(--accent);font-size:1.3rem;cursor:pointer;box-shadow:0 10px 30px rgba(4,18,31,.5);transition:background .2s,color .2s,border-color .2s}
+.backtop.show{display:flex}
+.backtop:hover{border-color:var(--accent);color:#fff}
+@media (max-width:560px){.backtop{right:14px;bottom:14px}}
 </style>
 </head>
 <body>
@@ -101,6 +105,7 @@ button{cursor:pointer}
 <span style="font-size:.72rem;color:var(--muted)">L'exporter copie le texte pr&ecirc;t &agrave; coller dans l'&eacute;diteur &rarr; onglet &laquo;&nbsp;Bon plan&nbsp;&raquo; (max 8 liens).</span>
 </div>
 <p id="ownote" hidden style="font-size:.78rem;color:var(--muted);margin-top:14px">Mode propri&eacute;taire actif : les cases d'export et le bouton &laquo;&nbsp;Copier dans mon &eacute;diteur&nbsp;&raquo; sont visibles. Les visiteurs (m&ecirc;me page, sans le param&egrave;tre <code>owner=1</code>) voient les offres, codes et boutons, sans ces outils.</p>
+<button class="backtop" id="backtop" type="button" aria-label="Retour en haut de page" title="Retour en haut">&#8679;</button>
 </div>
 <script>
 (function(){
@@ -241,6 +246,9 @@ $('export').onclick=function(){
 document.querySelectorAll('.shop-tab').forEach(function(b){
   b.onclick=function(){shopFilter=b.dataset.shop;sel.size&&sel.clear();setShopTabs();apply();};
 });
+var backtop=$('backtop');
+window.addEventListener('scroll',function(){backtop.classList.toggle('show',window.scrollY>600);},{passive:true});
+backtop.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
 q.oninput=apply;cat.onchange=apply;wh.onchange=apply;
 $('refresh').onclick=load;
 setShopTabs();
