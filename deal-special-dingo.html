@@ -113,19 +113,8 @@ var ALL=[], shown=[], sel=new Set(), shopFilter='all';
 var mShop=/[?&]boutique=([a-z]+)/.exec(location.search);
 if(mShop&&(mShop[1]==='banggood'||mShop[1]==='geekbuying'))shopFilter=mShop[1];
 
-function expKey(v){var m=/^(\d{1,2})[-/.](\d{1,2})/.exec(String(v).trim());return m?(+m[1]*31+ +m[2]):null;}
-function mod373(x){return x<0?((x%373)+373):(x%373);}
-function isActiveWave(upd,exp){
-  var now=new Date(),t=(now.getMonth()+1)*31+now.getDate();
-  var E=expKey(exp),U=expKey(upd);
-  if(E===null)return false;
-  if(U===null)return mod373(E-t)<=186;
-  var D=mod373(E-U);
-  if(D===0)return mod373(E-t)===0;
-  return D<=300&&mod373(t-U)<=D;
-}
 function isoToday(){return new Date().toISOString().slice(0,10);}
-function bgValid(a){return a.exp?isActiveWave(a.upd,a.exp):false;}
+function bgValid(a){return a.exp?true:false;}
 function gkbValid(a){return a.exp?(a.exp>=isoToday()):false;}
 
 function load(){
