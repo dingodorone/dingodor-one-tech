@@ -1,6 +1,26 @@
 {
   "posts": [
     {
+      "spotlight": true,
+      "ID": -164340392227696,
+      "title": "Xiaomi HyperOS 4 : ce qu'on rajoute et ce qu'on vous enlève",
+      "slug": "xiaomi-hyperos-4-ce-qu-on-rajoute-et-ce-qu-on-vous-enleve",
+      "date": "2026-12-15T10:37:26.799318+00:00",
+      "excerpt": "Xiaomi HyperOS 4 passe sur Android 17 : tour des nouveautés (IA, Smart Hub, design Soft Light Glass), des améliorations de performance, et de ce que Xiaomi a retiré par rapport à HyperOS 3.",
+      "featured_image": "/article-media/31a574baaa4a82133502c3e8f360680f1d1da65822a34fe99b49b5f097e0150d.webp",
+      "categories": [],
+      "tags": [
+        "Xiaomi",
+        "HyperOS 4",
+        "Android 17",
+        "smartphone",
+        "mise à jour"
+      ],
+      "url": "/publications/xiaomi-hyperos-4-ce-qu-on-rajoute-et-ce-qu-on-vous-enleve.html",
+      "source": "github",
+      "sha256": "5df802ac0efb2562f8e5b3ef869721601fd34e91211de35487121a5b9ce738a6"
+    },
+    {
       "spotlight": false,
       "ID": -193858069163040,
       "title": "SwitchBot Solar Pan/Tilt Cam 2K ViewStation Kit : test complet, prix et avis",
@@ -26,7 +46,7 @@
       "sha256": "632682b6693df1003ac450b6d4ed48f4a15363b91c9bb1d3e3f54c89a4096025"
     },
     {
-      "spotlight": true,
+      "spotlight": false,
       "ID": -64707783431671,
       "title": "Guide complet : éviter les frais de douane sur AliExpress (2026)",
       "slug": "guide-eviter-frais-douane-aliexpress-achat-groupe-entrepot-europeen",
@@ -45,7 +65,7 @@
       ],
       "url": "/publications/guide-eviter-frais-douane-aliexpress-achat-groupe-entrepot-europeen.html",
       "source": "github",
-      "sha256": "0403db86d8f77d342837be1469e5f2d1a52907dbb0ef4d94c062abc2d7cf11f2"
+      "sha256": "7d551b4c78fc7a0ef33ba15554b129d7c5ce411a470c6eb3897faca5db288322"
     },
     {
       "spotlight": true,
