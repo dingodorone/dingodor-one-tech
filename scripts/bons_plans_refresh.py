@@ -77,8 +77,39 @@ def pick_best_deals(sources):
             all_deals.append((label, best))
     return all_deals
 
-def render_deal(label, d):
-    """Convertit un deal source en entrée du format data/bons-plans.json."""
+def download_image(img_url, out_dir):
+    """Télécharge une image et renvoie le chemin /bon-plan-media/<hash>.
+    Retourne '' si l'image est absente ou si l'URL n'est pas valide."""
+    if not img_url or not img_url.startswith('http'):
+        return ''
+    import urllib.request
+    # Hash du chemin (pas du contenu) pour rester léger
+    h = hashlib.sha256(img_url.encode('utf-8')).hexdigest()
+    # Déterminer l'extension depuis l'URL (fallback .jpg)
+    ext = '.jpg'
+    for e in ('.webp', '.png', '.jpeg', '.gif'):
+        if e in img_url.lower().split('?')[0].lower():
+            ext = e
+            break
+    local = os.path.join(out_dir, h + ext)
+    if os.path.exists(local):
+        return '/bon-plan-media/' + h + ext
+    try:
+        req = urllib.request.Request(img_url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = resp.read()
+        if not data:
+            return ''
+        with open(local, 'wb') as f:
+            f.write(data)
+        return '/bon-plan-media/' + h + ext
+    except Exception as e:
+        sys.stderr.write('Image %s -> %s\n' % (img_url[:50], e))
+        return ''
+
+def render_deal(label, d, out_dir):
+    """Convertit un deal source en entrée du format data/bons-plans.json,
+    en téléchargeant l'image produit dans bon-plan-media/."""
     pid = d.get('k', d.get('sku', sha(d.get('a', ''))))
     title = d.get('n', '').strip()[:120]
     if not title:
@@ -92,6 +123,7 @@ def render_deal(label, d):
     aff_url = d.get('a', '').strip()
     if not aff_url:
         return None
+    img_local = download_image(d.get('i', ''), out_dir)
     # Message du bon plan
     msg = '🔥 **{}**\n\n{}'.format(label, title)
     if code:
@@ -108,12 +140,15 @@ def render_deal(label, d):
     return {
         'id': 'bon-plan-' + str(pid),
         'message': msg,
-        'products': [{'url': aff_url, 'title': title, 'image': d.get('i', '')}],
+        'products': [{'url': aff_url, 'title': title, 'image': img_local}],
         'date': now_iso(),
         'fingerprint': sha(aff_url),
     }
 
 def main():
+    out_dir = os.path.join(os.path.dirname(OUT), '..', 'bon-plan-media')
+    out_dir = os.path.normpath(out_dir)
+    os.makedirs(out_dir, exist_ok=True)
     sources = {}
     for key, path in [('gkb', GKB), ('bgd', BGD)]:
         if os.path.exists(path):
@@ -124,13 +159,14 @@ def main():
         else:
             print('Fichier {} introuvable, aucune offre'.format(path))
     best = pick_best_deals(sources)
-    deals = [render_deal(label, d) for label, d in best[:MAX_DEALS]]
+    deals = [render_deal(label, d, out_dir) for label, d in best[:MAX_DEALS]]
     deals = [d for d in deals if d]
     os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
     out = {'updated': datetime.date.today().isoformat(), 'deals': deals}
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print('Régénéré {} : {} bon plan du jour'.format(OUT, len(deals)))
+    with_img = sum(1 for d in deals if d['products'][0]['image'])
+    print('Régénéré {} : {} bon plan du jour ({} avec photo)'.format(OUT, len(deals), with_img))
 
 if __name__ == '__main__':
     main()
