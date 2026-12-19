@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 awin_pat.txt
+scripts/awin_bons_plans.py
+scripts/_clean_bons_plans.py
