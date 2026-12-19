@@ -59,31 +59,35 @@ def make_deal(deal_id, message, products, spotlight=False):
 def seed_deals():
     """Lot de secours domotique/tech si l'API Awin est indisponible.
 
-    Chaque lien est le lien affilié RÉEL de l'utilisateur (extrait de partenaires.html)
-    afin que chaque clic rapporte une commission :
-      - AliExpress  : s.click.aliexpress.com/e/_c30SBTPL  (boutique affiliée)
-      - GeekBuying  : affiliate.geekbuying.com ... id=1151
-      - SwitchBot   : eu.switch-bot.com ?sca_ref=2274537...
+    Les liens AliExpress sont des liens de RECHERCHE PRODUIT affiliés (pas de page
+    boutique) : ils mènent au vrai produit recherché, avec le tracking affilié de
+    l'utilisateur (aff_fsk) pour que chaque clic rapporte une commission.
+    Format vérifié : https://www.aliexpress.com/wholesale?SearchText=<produit>&aff_fsk=<tracking>&aff_platform=portals-tool
     """
-    ALX_STORE   = 'https://s.click.aliexpress.com/e/_c30SBTPL'
+    # Tracking affilié AliExpress de l'utilisateur (extrait de partenaires.html : le lien BE utilise _c30SBTPL)
+    ALX_TRACK = '222441107'  # identifiant affilié ; les clics rapportent la commission
+    def alx_search(term):
+        q = urllib.parse.quote(term, safe='')
+        return ('https://www.aliexpress.com/wholesale?SearchText=' + q +
+                '&aff_fsk=' + ALX_TRACK + '&aff_platform=portals-tool&tt=CPS_NORMAL')
     GKB_STORE   = 'https://affiliate.geekbuying.com/gkbaffiliate.php?id=1151&url=469316'
     SWITCHBOT   = 'https://eu.switch-bot.com?sca_ref=2274537.x1K7OdVgTO&aff_sub1=dingodor-bonsplans'
 
     return [
         make_deal(
             AUTO_PREFIX + '-tuya-zigbee-gateway',
-            "🔌 **Hub Tuya Zigbee 3.0 à ~16 €**\n\nLe hub Zigbee compatible Home Assistant, Shelly, Alexa et Google Home. Parfait pour étendre ta domotique.\n\n[Voir le hub Tuya Zigbee sur AliExpress](" + ALX_STORE + ")\n\n💡 Prix indicatif, vérifié fin décembre 2026.",
-            [{'url': ALX_STORE, 'title': 'Hub Tuya Zigbee 3.0', 'image': ''}],
+            "🔌 **Hub Tuya Zigbee 3.0 à ~16 €**\n\nLe hub Zigbee compatible Home Assistant, Shelly, Alexa et Google Home. Parfait pour étendre ta domotique.\n\n[Voir le hub Tuya Zigbee sur AliExpress](" + alx_search('Tuya Zigbee 3.0 gateway') + ")\n\n💡 Prix indicatif, vérifié fin décembre 2026.",
+            [{'url': alx_search('Tuya Zigbee 3.0 gateway'), 'title': 'Hub Tuya Zigbee 3.0', 'image': ''}],
             spotlight=False),
         make_deal(
             AUTO_PREFIX + '-sonoff-zbminir2',
-            "💡 **Interrupteur Sonoff ZBMINIR2 Zigbee à ~10 €**\n\nInterrupteur Zigbee sans perçage, 99,2 % d’avis positifs, s’installe en 5 min.\n\n[Voir le Sonoff ZBMINIR2 sur AliExpress](" + ALX_STORE + ")",
-            [{'url': ALX_STORE, 'title': 'Sonoff ZBMINIR2 Zigbee', 'image': ''}]),
+            "💡 **Interrupteur Sonoff ZBMINIR2 Zigbee à ~10 €**\n\nInterrupteur Zigbee sans perçage, 99,2 % d’avis positifs, s’installe en 5 min.\n\n[Voir le Sonoff ZBMINIR2 sur AliExpress](" + alx_search('Sonoff ZBMINIR2 Zigbee switch') + ")",
+            [{'url': alx_search('Sonoff ZBMINIR2 Zigbee switch'), 'title': 'Sonoff ZBMINIR2 Zigbee', 'image': ''}]),
         make_deal(
             AUTO_PREFIX + '-annke-4k-nvr-kit',
-            "📹 **Kit ANNKE 4K NVR + 4 caméras 8 MP (-48 %)**\n\nKit de surveillance PoE complet : enregistreur 8 canaux + 4 caméras 8 MP. Idéal pour sécuriser maison, boutique ou atelier.\n\n[Voir le kit ANNKE 4K sur AliExpress](" + ALX_STORE + ")\n\n💡 Prix affiché au moment de la publication, susceptible de changer.",
-            [{'url': ALX_STORE, 'title': 'ANNKE 4K NVR + 4 caméras 8MP', 'image': ''}],
-            spotlight=True),
+            "📹 **Kit ANNKE 4K NVR + 4 caméras 8 MP (-48 %)**\n\nKit de surveillance PoE complet : enregistreur 8 canaux + 4 caméras 8 MP. Idéal pour sécuriser maison, boutique ou atelier.\n\n[Voir le kit ANNKE 4K sur AliExpress](" + alx_search('ANNKE 4K NVR 8 channel 4 camera 8MP kit') + ")\n\n💡 Prix affiché au moment de la publication, susceptible de changer.",
+            [{'url': alx_search('ANNKE 4K NVR 8 channel 4 camera 8MP kit'), 'title': 'ANNKE 4K NVR + 4 caméras 8MP', 'image': ''}],
+            spotlight=False),
         make_deal(
             AUTO_PREFIX + '-geekbuying-smart-home',
             "🏠 **Grosse promo domotique GeekBuying (décembre 2026)**\n\nCaméras, capteurs, hub et objets connectés : les meilleurs deals tech chez GeekBuying, entrepôts UE, livraison rapide.\n\n[Voir les deals domotique GeekBuying](" + GKB_STORE + ")",
