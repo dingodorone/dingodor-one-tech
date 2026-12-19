@@ -72,7 +72,13 @@ def seed_deals():
     GKB_TUYA_GATEWAY = gkb('https://www.geekbuying.com/item/MoesHouse-Tuya-ZigBee3-0-ZHUB-W-Smart-Gateway-Wireless-Hub-517412.html')
     GKB_TUYA_DOOR_SENSOR = gkb('https://www.geekbuying.com/item/MoesHouse-Tuya-ZigBee-Smart-Door-Gate-Sensor-Detector-517785.html')
     GKB_TUYA_TEMP_SENSOR = gkb('https://www.geekbuying.com/item/MoesHouse-ZigBee-Smart-Temperature-Humidity-Sensor-Square-517787.html')
-    SWITCHBOT = 'https://eu.switch-bot.com?sca_ref=2274537.x1K7OdVgTO&aff_sub1=dingodor-bonsplans'
+    # Liens Awin générés via l'API Awin Link Builder (tidd.ly) — affiliés au compte publisher Awin.
+    ALIEXPRESS_FR_AWIN = 'https://tidd.ly/4jQbc1n'   # advertiser 26009 (AliExpress FR)
+    GEEKBUYING_AWIN    = 'https://tidd.ly/4Di53CX'   # advertiser 88345 (GeekBuying)
+    SWITCHBOT_AWIN     = 'https://tidd.ly/3XWhlAA'   # advertiser 74978 (SwitchBot)
+    SONOFF_AWIN        = 'https://tidd.ly/4fMz0AS'   # advertiser 89277 (Sonoff)
+    XIAOMI_FR_AWIN     = 'https://tidd.ly/3XW5nqC'   # advertiser 22897 (Xiaomi FR)
+    SHELLEY_FR_AWIN    = 'https://tidd.ly/3XP3xb6'   # advertiser 121790 (Shelly FR)
 
     return [
         make_deal(
@@ -89,8 +95,28 @@ def seed_deals():
             [{'url': GKB_TUYA_TEMP_SENSOR, 'title': 'Capteur Tuya T&H', 'image': ''}]),
         make_deal(
             AUTO_PREFIX + '-switchbot-k11-pro',
-            "🤖 **SwitchBot K11+ Pro robot aspirateur – maison connectée**\n\nLe robot aspirateur SwitchBot K11+ Pro avec station de vidage automatique, 6000 Pa, design fin de 9,1 cm. Idéal pour la maison connectée.\n\n[Voir le SwitchBot K11+ Pro](" + SWITCHBOT + ")",
-            [{'url': SWITCHBOT, 'title': 'SwitchBot K11+ Pro', 'image': ''}]),
+            "🤖 **SwitchBot K11+ Pro robot aspirateur – maison connectée (via Awin)**\n\nLe robot aspirateur SwitchBot K11+ Pro avec station de vidage automatique, 6000 Pa. Idéal pour la maison connectée.\n\n[Voir le SwitchBot K11+ Pro](" + SWITCHBOT_AWIN + ")",
+            [{'url': SWITCHBOT_AWIN, 'title': 'SwitchBot K11+ Pro', 'image': ''}]),
+        make_deal(
+            AUTO_PREFIX + '-aliexpress-fr-domotique',
+            "🏠 **Domotique & objets connectés chez AliExpress France (via Awin)**\n\nCaméras, capteurs, hubs, interrupteurs et ampoules connectés : une large sélection domotique sur AliExpress France. Entrepôt FR, livraison rapide.\n\n[Voir la sélection domotique AliExpress France](" + ALIEXPRESS_FR_AWIN + ")\n\n💡 Prix affiché au moment de la publication, susceptible de changer.",
+            [{'url': ALIEXPRESS_FR_AWIN, 'title': 'Domotique AliExpress France', 'image': ''}]),
+        make_deal(
+            AUTO_PREFIX + '-sonoff-domotique',
+            "💡 **Domotique Sonoff (interrupteurs, prises, capteurs) (via Awin)**\n\nInterrupteurs, prises connectées, capteurs et hubs Sonoff compatibles Home Assistant, Alexa et Google Home. Large gamme domotique Sonoff.\n\n[Voir les produits domotique Sonoff](" + SONOFF_AWIN + ")",
+            [{'url': SONOFF_AWIN, 'title': 'Domotique Sonoff', 'image': ''}]),
+        make_deal(
+            AUTO_PREFIX + '-xiaomi-fr-tech',
+            "📱 **Produits Xiaomi France (via Awin)**\n\nLa gamme Xiaomi France : caméras connectées, ampoules, aspirateurs, montres et gadgets maison connectée.\n\n[Voir les produits Xiaomi France](" + XIAOMI_FR_AWIN + ")",
+            [{'url': XIAOMI_FR_AWIN, 'title': 'Xiaomi France', 'image': ''}]),
+        make_deal(
+            AUTO_PREFIX + '-shelly-fr-domotique',
+            "🔌 **Domotique Shelly France (prises, capteurs, hubs) (via Awin)**\n\nPrises connectées, capteurs, thermostats et hubs Shelly FR : domotique locale, sans cloud, compatible Home Assistant et Shelly for HomeKit.\n\n[Voir les produits Shelly France](" + SHELLEY_FR_AWIN + ")",
+            [{'url': SHELLEY_FR_AWIN, 'title': 'Shelly France', 'image': ''}]),
+        make_deal(
+            AUTO_PREFIX + '-geekbuying-tech',
+            "🖥 **Mini-PC, imprimantes 3D et tech chez GeekBuying (via Awin)**\n\nMini-PC Windows, imprimantes 3D, graveurs laser et gadgets tech : les meilleurs deals tech chez GeekBuying, entrepôts UE, livraison rapide.\n\n[Voir les deals tech GeekBuying](" + GEEKBUYING_AWIN + ")",
+            [{'url': GEEKBUYING_AWIN, 'title': 'Deals tech GeekBuying', 'image': ''}]),
     ]
 
 def http_json(url, token, body=None, method='GET', timeout=30):
