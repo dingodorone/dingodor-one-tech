@@ -59,22 +59,37 @@ def make_deal(deal_id, message, products, spotlight=False):
 def seed_deals():
     """Lot de secours domotique/tech si l'API Awin est indisponible.
 
-    Seuls des deals affiliés à 100 % (GeekBuying, SwitchBot) sont conservés ici :
-    chaque lien est le lien affilié réel de l'utilisateur, chaque clic rapporte
-    sa commission. (Les deals AliExpress ont été retirés tant que les vrais
-    liens produits affiliés ne sont pas fournis.)
+    Deals affiliés à 100 % avec des liens de PRODUIT (pas de page boutique) :
+    - GeekBuying : format deeplink officiel (affid = ton id affilié 1151).
+    - SwitchBot  : lien boutique affilié (sca_ref = ton compte UpPromote 2274537).
+    Chaque clic rapporte ta commission. (Les deals AliExpress ont été retirés
+    tant que les vrais liens produits affiliés ne sont pas fournis.)
     """
-    GKB_STORE   = 'https://affiliate.geekbuying.com/gkbaffiliate.php?id=1151&url=469316'
-    SWITCHBOT   = 'https://eu.switch-bot.com?sca_ref=2274537.x1K7OdVgTO&aff_sub1=dingodor-bonsplans'
+    def gkb(product_url):
+        """Deeplink produit GeekBuying affilié à ton id 1151."""
+        return ('https://affiliate.geekbuying.com/deeplink.php?affid=1151&url=' +
+                urllib.parse.quote(product_url, safe=''))
+    GKB_TUYA_GATEWAY = gkb('https://www.geekbuying.com/item/MoesHouse-Tuya-ZigBee3-0-ZHUB-W-Smart-Gateway-Wireless-Hub-517412.html')
+    GKB_TUYA_DOOR_SENSOR = gkb('https://www.geekbuying.com/item/MoesHouse-Tuya-ZigBee-Smart-Door-Gate-Sensor-Detector-517785.html')
+    GKB_TUYA_TEMP_SENSOR = gkb('https://www.geekbuying.com/item/MoesHouse-ZigBee-Smart-Temperature-Humidity-Sensor-Square-517787.html')
+    SWITCHBOT = 'https://eu.switch-bot.com?sca_ref=2274537.x1K7OdVgTO&aff_sub1=dingodor-bonsplans'
 
     return [
         make_deal(
-            AUTO_PREFIX + '-geekbuying-smart-home',
-            "🏠 **Grosse promo domotique GeekBuying (décembre 2026)**\n\nCaméras, capteurs, hub et objets connectés : les meilleurs deals tech chez GeekBuying, entrepôts UE, livraison rapide.\n\n[Voir les deals domotique GeekBuying](" + GKB_STORE + ")",
-            [{'url': GKB_STORE, 'title': 'Deals domotique GeekBuying', 'image': ''}]),
+            AUTO_PREFIX + '-geekbuying-tuya-zigbee-gateway',
+            "🔌 **Hub Tuya Zigbee 3.0 (MoesHouse ZHUB-W) chez GeekBuying**\n\nLe hub Zigbee 3.0 compatible Smart Life / Home Assistant, Alexa et Google Home. Parfait pour relier toutes tes ampoules, prises et capteurs Tuya. Entrepôt UE, livraison rapide.\n\n[Voir le hub Tuya Zigbee](" + GKB_TUYA_GATEWAY + ")\n\n💡 Prix affiché au moment de la publication, susceptible de changer.",
+            [{'url': GKB_TUYA_GATEWAY, 'title': 'Hub Tuya Zigbee 3.0 (MoesHouse)', 'image': ''}]),
+        make_deal(
+            AUTO_PREFIX + '-geekbuying-tuya-door-sensor',
+            "🚪 **Capteur de porte/fenêtre Tuya Zigbee (MoesHouse)**\n\nCapteur Zigbee à batterie, alarme de sécurité, s'installe sans percer (double-face). Se connecte à ton hub Tuya. Idéal pour sécuriser portes et fenêtres.\n\n[Voir le capteur de porte Tuya](" + GKB_TUYA_DOOR_SENSOR + ")",
+            [{'url': GKB_TUYA_DOOR_SENSOR, 'title': 'Capteur de porte Tuya Zigbee', 'image': ''}]),
+        make_deal(
+            AUTO_PREFIX + '-geekbuying-tuya-temp-humidity',
+            "🌡 **Capteur température & humidité Tuya Zigbee (LCD)**\n\nCapteur avec écran LCD, compatible Smart Life / Home Assistant. Parfait pour surveiller la température d'une pièce et automatiser chauffage/ventilation.\n\n[Voir le capteur T&H](" + GKB_TUYA_TEMP_SENSOR + ")",
+            [{'url': GKB_TUYA_TEMP_SENSOR, 'title': 'Capteur Tuya T&H', 'image': ''}]),
         make_deal(
             AUTO_PREFIX + '-switchbot-k11-pro',
-            "🤖 **SwitchBot K11+ Pro robot aspirateur – maison connectée**\n\nLe robot aspirateur SwitchBot K11+ Pro avec station de vidage automatique, 6000 Pa. Idéal pour la maison connectée.\n\n[Voir le SwitchBot K11+ Pro](" + SWITCHBOT + ")",
+            "🤖 **SwitchBot K11+ Pro robot aspirateur – maison connectée**\n\nLe robot aspirateur SwitchBot K11+ Pro avec station de vidage automatique, 6000 Pa, design fin de 9,1 cm. Idéal pour la maison connectée.\n\n[Voir le SwitchBot K11+ Pro](" + SWITCHBOT + ")",
             [{'url': SWITCHBOT, 'title': 'SwitchBot K11+ Pro', 'image': ''}]),
     ]
 
@@ -197,8 +212,17 @@ def load_existing():
 def main():
     existing = load_existing()
     # On ne conserve que les deals auto (dingo-auto-*) : les anciens deals CMS/manuel sont supprimés
-    kept = [d for d in existing if str(d.get('id', '')).startswith(AUTO_PREFIX)
-            and not any('aliexpress' in p.get('url', '').lower() for p in d.get('products', []))]
+    # On ne conserve que les deals auto QUI POINTENT vers un vrai produit (deeplink ou
+    # lien produit), pas les anciens deals génériques de boutique (gkbaffiliate / page d'accueil).
+    def points_to_product(d):
+        for p in d.get('products', []):
+            u = (p.get('url') or '').lower()
+            if 'aliexpress' in u or 'gkbaffiliate.php' in u:
+                return False
+            if 'deeplink.php' in u or 'geekbuying.com/item/' in u:
+                return True
+        return False
+    kept = [d for d in existing if str(d.get('id', '')).startswith(AUTO_PREFIX) and points_to_product(d)]
     auto = auto_deals_from_awin()
     merged = kept + [d for d in auto if d['id'] not in {k['id'] for k in kept}]
     for d in merged:
