@@ -1,0 +1,34 @@
+name: Regenerer les bons plans Dingodor (domotique/tech)
+
+on:
+  schedule:
+    - cron: '0 6,12,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerer data/bons-plans.json (deals tech/maison connectee)
+        env:
+          AWIN_PAT: ${{ secrets.AWIN_PAT }}
+          AWIN_PUBLISHER_ID: ${{ vars.AWIN_PUBLISHER_ID }}
+          OUT: data/bons-plans.json
+          MAX_DEALS: '25'
+        run: python scripts/awin_bons_plans.py
+      - name: Push si changement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions@users.noreply.github.com"
+          git add data/bons-plans.json
+          git diff --cached --quiet || git commit -m "Dingo bons plans: offres tech/maison connectee mises a jour"
+          git push
