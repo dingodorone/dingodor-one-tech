@@ -216,16 +216,17 @@ def load_existing():
 
 def main():
     existing = load_existing()
-    # On conserve les deals qui ne sont PAS générés par ce script (CMS, manuels…)
-    kept = [d for d in existing if not str(d.get('id', '')).startswith(AUTO_PREFIX)]
+    # On ne conserve que les deals auto (dingo-auto-*) : les anciens deals CMS/manuel sont supprimés
+    kept = [d for d in existing if str(d.get('id', '')).startswith(AUTO_PREFIX)]
     auto = auto_deals_from_awin()
-    merged = kept + auto
+    merged = kept + [d for d in auto if d['id'] not in {k['id'] for k in kept}]
+    for d in merged:
+        d.pop('spotlight', None)
     os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
     out = {'updated': datetime.date.today().isoformat(), 'deals': merged}
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print('Régénéré %s : %d deals (dont %d conservés du CMS/manuel, %d auto)' %
-          (OUT, len(merged), len(kept), len(auto)))
+    print('Régénéré %s : %d deals (anciens supprimés, badge à la une retiré)' % (OUT, len(merged)))
 
 if __name__ == '__main__':
     main()
