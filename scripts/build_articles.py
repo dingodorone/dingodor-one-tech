@@ -18,7 +18,9 @@ FIELDS = "ID,slug,title,date,modified,excerpt,content,featured_image,status,type
 STATIC_URLS = ["/", "/articles.html", "/guide-camera.html", "/partenaires.html",
                "/page.html?slug=code-promo-2", "/page.html?slug=contact",
                "/twitch.html", "/alarme-pg107.html",
-               "/deal-special-dingo.html", "/occasion-dingo.html"]
+               "/deal-special-dingo.html", "/occasion-dingo.html",
+               "/banggood-deals.html", "/geekbuying-deals.html",
+               "/go.html", "/soutien.html", "/bons-plans.html"]
 
 
 def plain(value):
