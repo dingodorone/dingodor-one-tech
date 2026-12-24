@@ -95,15 +95,25 @@ def write_if_changed(path, contents):
         path.write_text(contents, encoding="utf-8")
 
 
-def main():
+def main(root=None):
+    """Build crawlable pages into ``root`` (default: the repo ROOT).
+
+    Writing to an alternate ``root`` stages pages for later deployment
+    without touching the live indexes; only the sitemap is rebuilt in-place.
+    """
     from github_articles import sitemap_entries
+    target = Path(root).resolve() if root else ROOT
+    posts_dir = target / "posts"
+    posts_dir.mkdir(parents=True, exist_ok=True)
+
     entries = []
     current = set()
-    for post in api_posts():
+    posts = list(api_posts())
+    for post in posts:
         path = article_path(post)
         if path == "/alarme-pg107.html":
             continue  # The existing hand-built guide is the canonical version.
-        local = ROOT / path.lstrip("/")
+        local = target / path.lstrip("/")
         if local in current:
             raise RuntimeError(f"Duplicate slug: {path}")
         current.add(local)
@@ -113,13 +123,20 @@ def main():
     if not entries:
         raise RuntimeError("No published posts returned; preserving existing pages and sitemap")
     # Remove only WordPress pages that are no longer published.
-    for old in OUTPUT.glob("*.html"):
+    for old in posts_dir.glob("*.html"):
         if old not in current and old.name != "alarme-pg107.html":
             old.unlink()
-    entries.extend(sitemap_entries(ROOT))
+    entries.extend(sitemap_entries(target))
     urls = [f"  <url><loc>{html.escape(ORIGIN + path, quote=True)}</loc></url>" for path in STATIC_URLS]
     urls += [f"  <url><loc>{ORIGIN + path}</loc><lastmod>{modified}</lastmod></url>" for path, modified in entries]
-    write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    write_if_changed(target / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    # Stage a machine-readable published index alongside the generated pages.
+    index_dir = target / "data"
+    index_dir.mkdir(parents=True, exist_ok=True)
+    index_posts = [dict(title=plain(post.get('title')), excerpt=plain(post.get('excerpt'))[:155] or plain(post.get('content'))[:155],
+                        date=date_iso(post.get('modified') or post['date']), url=article_path(post)) for post in posts
+                   if post.get('status') == 'publish' and post.get('type') == 'post' and article_path(post) != '/alarme-pg107.html']
+    write_if_changed(index_dir / 'published-posts.json', json.dumps({'posts': index_posts}, ensure_ascii=False, indent=2) + '\n')
     print(f"Generated {len(entries)} pages and a sitemap with {len(entries) + len(STATIC_URLS)} URLs")
 
 
