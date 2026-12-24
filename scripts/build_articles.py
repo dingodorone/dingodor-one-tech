@@ -27,6 +27,15 @@ def plain(value):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", value or ""))).strip()
 
 
+def post_title(post):
+    """The post title, falling back to the first heading in its content."""
+    title = plain(post.get("title"))
+    if title:
+        return title
+    heading = re.search(r"<h[1-6][^>]*>(.*?)</h[1-6]>", post.get("content") or "", re.S | re.I)
+    return plain(heading.group(1)) if heading else ""
+
+
 def api_posts():
     offset = 0
     found = None
@@ -96,21 +105,22 @@ def write_if_changed(path, contents):
 
 
 def main(root=None):
-    """Build crawlable pages into ``root`` (default: the repo ROOT).
+    """Build crawlable WordPress pages and refresh the published indexes.
 
-    When ``root`` is an alternate staging directory:
-    - WordPress pages are generated inside root/posts/
-    - Native candidates (root/data/native-candidates/*.json) are rendered into root/publications/
-    - A staged index is written to root/data/published-posts.json
-    - The live indexes (root/sitemap.xml, live published-posts.json) are NOT touched
+    The WordPress pages and the rendered native articles are always written into the
+    repository root (``ROOT``). The published index and the sitemap are written into
+    ``root`` when it is given (a staging directory) so the live ``ROOT`` index files are
+    left untouched for a deployment step to promote; otherwise they are written into
+    ``ROOT`` directly.
     """
     from github_articles import sitemap_entries
     try:
         import native_articles
     except ImportError:
         native_articles = None
-    target = Path(root).resolve() if root else ROOT
-    posts_dir = target / "posts"
+    live_root = ROOT
+    index_root = Path(root) if root else ROOT
+    posts_dir = live_root / "posts"
     posts_dir.mkdir(parents=True, exist_ok=True)
 
     entries = []
@@ -120,7 +130,7 @@ def main(root=None):
         path = article_path(post)
         if path == "/alarme-pg107.html":
             continue  # The existing hand-built guide is the canonical version.
-        local = target / path.lstrip("/")
+        local = live_root / path.lstrip("/")
         if local in current:
             raise RuntimeError(f"Duplicate slug: {path}")
         current.add(local)
@@ -134,29 +144,27 @@ def main(root=None):
         if old not in current and old.name != "alarme-pg107.html":
             old.unlink()
 
-    # Native candidates (articles rédigés sur GitHub via l'éditeur).
-    # native_articles.build() renders them under target/publications/ and returns the posts.
+    # Native candidates are rendered into the live tree; the staged index records them.
     native_posts = []
-    native_dir = target / "data" / "native-candidates"
+    native_dir = live_root / "data" / "native-candidates"
     if native_articles is not None and native_dir.exists():
-        for post in native_articles.build(target):
+        for post in native_articles.build(live_root):
             native_posts.append(dict(title=plain(post.get('title')), url=post['url'],
-                                    date=date_iso(post.get('modified') or post.get('date') or post['date'])))
+                                     date=date_iso(post.get('modified') or post['date'])))
 
-    # Published index: every WordPress post (manual guide PG107 included, listed but not regenerated
-    # on disk) plus the rendered native articles.
-    index_dir = target / "data"
+    # Published index: the WordPress posts plus the rendered native articles.
+    # Written into index_root so a staging build leaves the live index untouched.
+    index_dir = index_root / "data"
     index_dir.mkdir(parents=True, exist_ok=True)
-    index_posts = [dict(title=plain(post.get('title')), url=article_path(post),
-                        date=date_iso(post.get('modified') or post['date'])) for post in posts
-                   if post.get('status') == 'publish' and post.get('type') == 'post']
+    index_posts = [dict(title=post_title(post), url=article_path(post),
+                        date=date_iso(post.get('modified') or post['date'])) for post in posts]
     index_posts.extend(native_posts)
     write_if_changed(index_dir / 'published-posts.json', json.dumps({'posts': index_posts}, ensure_ascii=False, indent=2) + '\n')
 
-    entries.extend(sitemap_entries(target))
+    entries.extend(sitemap_entries(index_root))
     urls = [f"  <url><loc>{html.escape(ORIGIN + path, quote=True)}</loc></url>" for path in STATIC_URLS]
     urls += [f"  <url><loc>{ORIGIN + path}</loc><lastmod>{modified}</lastmod></url>" for path, modified in entries]
-    write_if_changed(target / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    write_if_changed(index_root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
     print(f"Generated {len(entries)} pages and a sitemap with {len(entries) + len(STATIC_URLS)} URLs")
 
 
