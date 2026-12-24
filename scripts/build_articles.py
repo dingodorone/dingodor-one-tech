@@ -143,13 +143,13 @@ def main(root=None):
             native_posts.append(dict(title=plain(post.get('title')), url=post['url'],
                                     date=date_iso(post.get('modified') or post.get('date') or post['date'])))
 
-    # Published index: the WordPress posts plus the rendered native articles.
+    # Published index: every WordPress post (manual guide PG107 included, listed but not regenerated
+    # on disk) plus the rendered native articles.
     index_dir = target / "data"
     index_dir.mkdir(parents=True, exist_ok=True)
     index_posts = [dict(title=plain(post.get('title')), url=article_path(post),
                         date=date_iso(post.get('modified') or post['date'])) for post in posts
-                   if post.get('status') == 'publish' and post.get('type') == 'post'
-                   and article_path(post) != '/alarme-pg107.html']
+                   if post.get('status') == 'publish' and post.get('type') == 'post']
     index_posts.extend(native_posts)
     write_if_changed(index_dir / 'published-posts.json', json.dumps({'posts': index_posts}, ensure_ascii=False, indent=2) + '\n')
 
