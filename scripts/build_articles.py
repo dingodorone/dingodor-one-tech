@@ -110,7 +110,6 @@ def main(root=None):
     except ImportError:
         native_articles = None
     target = Path(root).resolve() if root else ROOT
-    staging = root is not None and target != ROOT
     posts_dir = target / "posts"
     posts_dir.mkdir(parents=True, exist_ok=True)
 
@@ -135,18 +134,16 @@ def main(root=None):
         if old not in current and old.name != "alarme-pg107.html":
             old.unlink()
 
-    # Native candidates (articles rédigés sur GitHub via l'éditeur)
-    native_dir = target / "data" / "native-candidates"
+    # Native candidates (articles rédigés sur GitHub via l'éditeur).
+    # native_articles.build() renders them under target/publications/ and returns the posts.
     native_posts = []
-    if native_dir.exists() and native_articles is not None:
-        for candidate in sorted(native_dir.glob("*.json")):
-            data = json.loads(candidate.read_text(encoding="utf-8"))
-            page, post = native_articles.render(data)
-            url = "/publications/" + post["slug"] + ".html"
-            write_if_changed(target / url.lstrip("/"), page)
-            native_posts.append(dict(title=plain(post.get('title')), url=url, date=date_iso(post.get('modified') or post.get('date') or post['date'])))
+    native_dir = target / "data" / "native-candidates"
+    if native_articles is not None and native_dir.exists():
+        for post in native_articles.build(target):
+            native_posts.append(dict(title=plain(post.get('title')), url=post['url'],
+                                    date=date_iso(post.get('modified') or post.get('date') or post['date'])))
 
-    # Staged published index (staging only) or live index rebuild
+    # Published index: the WordPress posts plus the rendered native articles.
     index_dir = target / "data"
     index_dir.mkdir(parents=True, exist_ok=True)
     index_posts = [dict(title=plain(post.get('title')), url=article_path(post),
@@ -154,21 +151,12 @@ def main(root=None):
                    if post.get('status') == 'publish' and post.get('type') == 'post'
                    and article_path(post) != '/alarme-pg107.html']
     index_posts.extend(native_posts)
-    if staging:
-        # Staging: write only to the staged index, never touch the live one.
-        write_if_changed(index_dir / 'published-posts.json', json.dumps({'posts': index_posts}, ensure_ascii=False, indent=2) + '\n')
-        # Also rebuild the sitemap locally for the staged tree.
-        entries.extend(sitemap_entries(target))
-        urls = [f"  <url><loc>{html.escape(ORIGIN + path, quote=True)}</loc></url>" for path in STATIC_URLS]
-        urls += [f"  <url><loc>{ORIGIN + path}</loc><lastmod>{modified}</lastmod></url>" for path, modified in entries]
-        write_if_changed(target / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
-    else:
-        # Live: update the shared index and the live sitemap.
-        write_if_changed(index_dir / 'published-posts.json', json.dumps({'posts': index_posts}, ensure_ascii=False, indent=2) + '\n')
-        entries.extend(sitemap_entries(target))
-        urls = [f"  <url><loc>{html.escape(ORIGIN + path, quote=True)}</loc></url>" for path in STATIC_URLS]
-        urls += [f"  <url><loc>{ORIGIN + path}</loc><lastmod>{modified}</lastmod></url>" for path, modified in entries]
-        write_if_changed(target / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    write_if_changed(index_dir / 'published-posts.json', json.dumps({'posts': index_posts}, ensure_ascii=False, indent=2) + '\n')
+
+    entries.extend(sitemap_entries(target))
+    urls = [f"  <url><loc>{html.escape(ORIGIN + path, quote=True)}</loc></url>" for path in STATIC_URLS]
+    urls += [f"  <url><loc>{ORIGIN + path}</loc><lastmod>{modified}</lastmod></url>" for path, modified in entries]
+    write_if_changed(target / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
     print(f"Generated {len(entries)} pages and a sitemap with {len(entries) + len(STATIC_URLS)} URLs")
 
 
