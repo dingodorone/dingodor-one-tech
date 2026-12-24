@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Publish WordPress posts as crawlable HTML and rebuild the site sitemap."""
 import html
-import hashlib
 import json
 import re
 import time
@@ -18,7 +17,8 @@ API = "https://public-api.wordpress.com/rest/v1.1/sites/dingodoronetech.wordpres
 FIELDS = "ID,slug,title,date,modified,excerpt,content,featured_image,status,type"
 STATIC_URLS = ["/", "/articles.html", "/guide-camera.html", "/partenaires.html",
                "/page.html?slug=code-promo-2", "/page.html?slug=contact",
-               "/twitch.html", "/alarme-pg107.html", "/go.html", "/soutien.html", "/banggood-deals.html", '/geekbuying-deals.html']
+               "/twitch.html", "/alarme-pg107.html",
+               "/deal-special-dingo.html", "/occasion-dingo.html"]
 
 
 def plain(value):
@@ -68,8 +68,6 @@ def article_html(post, url):
     structured = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": title,
                   "datePublished": post["date"], "dateModified": post.get("modified") or post["date"],
                   "author": {"@type": "Person", "name": "Dingodor One Tech"},
-                  "publisher": {"@type": "Organization", "name": "Dingodor One Tech",
-                                 "url": ORIGIN + "/", "logo": {"@type": "ImageObject", "url": ORIGIN + "/logo-maison.svg"}},
                   "mainEntityOfPage": url, "description": excerpt}
     if image.startswith("https://"):
         structured["image"] = image
@@ -81,64 +79,47 @@ def article_html(post, url):
     content = post.get("content") or "<p>Contenu indisponible pour le moment.</p>"
     return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.svg?v=maison-1" type="image/svg+xml"><link rel="canonical" href="{url}"><meta name="description" content="{description}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Dingodor One Tech"><meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{description}"><meta property="og:url" content="{url}">{social_image}
-<title>{safe_title} — Dingodor One Tech</title><link rel="stylesheet" href="/content.css?v=18-nav-line"><script type="application/ld+json">{schema}</script></head>
+<meta property="og:type" content="article"><meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{description}"><meta property="og:url" content="{url}">{social_image}
+<title>{safe_title} — Dingodor One Tech</title><link rel="stylesheet" href="/content.css?v=13-logo-maison"><script type="application/ld+json">{schema}</script></head>
 <body data-view="static-post" data-post-id="{int(post['ID'])}"><a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Dingodor <strong>One Tech</strong></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="/">Accueil</a><a href="/articles.html">Articles</a><a href="/guide-camera.html">Guide caméra</a><a href="/page.html?slug=code-promo-2">Codes promo</a><a href="/deal-special-dingo.html">Deal Dingo</a><a href="/partenaires.html">Partenaires</a><a class="nav-contact" href="/page.html?slug=contact">✉ Contact</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Dingodor <strong>One Tech</strong></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="/">Accueil</a><a href="/articles.html">Articles</a><a href="/guide-camera.html">Guide caméra</a><a href="/page.html?slug=code-promo-2">Codes promo</a><a href="/partenaires.html">Partenaires</a><a class="nav-contact" href="/page.html?slug=contact">✉ Contact</a></nav></header>
 <main id="contenu" class="article-wrap"><header class="article-head"><a class="back" href="/articles.html">← Tous les articles</a><h1>{safe_title}</h1><p class="meta"><time datetime="{published}">{published}</time></p></header><article id="wp-content" class="wp-content">{content}</article><section id="comments" class="comments-section" hidden></section></main>
-<footer>© 2026 Dingodor One Tech · <a href="/soutien.html">Soutenir le travail</a> · <a href="/page.html?slug=contact">Contact</a></footer><script src="/wp-content.js?v=20-firebase" defer></script><script src="/webpushr.js?v=11-contextual-help" defer></script><script src="/translate.js?v=3-header-languages" defer></script></body></html>'''
+<footer>© Dingodor One Tech · <a href="/page.html?slug=contact">Contact</a></footer><script src="/wp-content.js?v=13" defer></script><script src="/webpushr.js" defer></script></body></html>'''
 
 
 def write_if_changed(path, contents):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_text(encoding="utf-8") != contents:
-        path.write_text(contents, encoding="utf-8", newline='\n')
+        path.write_text(contents, encoding="utf-8")
 
 
-def main(metadata_dir=None):
+def main():
     from github_articles import sitemap_entries
     entries = []
-    listing = []
     current = set()
     for post in api_posts():
         path = article_path(post)
+        if path == "/alarme-pg107.html":
+            continue  # The existing hand-built guide is the canonical version.
         local = ROOT / path.lstrip("/")
         if local in current:
             raise RuntimeError(f"Duplicate slug: {path}")
         current.add(local)
         modified = date_iso(post.get("modified") or post["date"])
-        if path != '/alarme-pg107.html':
-            entries.append((path, modified))
-            write_if_changed(local, article_html(post, ORIGIN + path))
-        # The hand-built PG107 guide stays in listings without being overwritten.
-        title = plain(post.get('title'))
-        if not title:
-            heading = re.search(r'<h1\b[^>]*>(.*?)</h1>', post.get('content', ''), re.S | re.I)
-            title = plain(heading[1]) if heading else 'Article Dingodor One Tech'
-        listing.append({**{key: post.get(key, '') for key in ('ID', 'slug', 'date', 'excerpt', 'featured_image')},
-                        'title': title, 'url': path,
-                        'sha256': hashlib.sha256(local.read_text(encoding='utf-8').encode('utf-8')).hexdigest()})
+        entries.append((path, modified))
+        write_if_changed(local, article_html(post, ORIGIN + path))
     if not entries:
         raise RuntimeError("No published posts returned; preserving existing pages and sitemap")
-    # Keep previous URLs alive through both deployments and for cached lists.
+    # Only remove files generated by this script; never touch the manual PG107 guide.
+    for old in OUTPUT.glob("*.html"):
+        if old not in current:
+            old.unlink()
     entries.extend(sitemap_entries(ROOT))
-    from native_articles import build as build_native
-    native = build_native(ROOT)
-    listing.extend(native)
-    entries.extend((post['url'], date_iso(post['date'])) for post in native)
-    listing.sort(key=lambda post: post['date'], reverse=True)
     urls = [f"  <url><loc>{html.escape(ORIGIN + path, quote=True)}</loc></url>" for path in STATIC_URLS]
     urls += [f"  <url><loc>{ORIGIN + path}</loc><lastmod>{modified}</lastmod></url>" for path, modified in entries]
-    metadata_dir = Path(metadata_dir) if metadata_dir else ROOT
-    write_if_changed(metadata_dir / 'data/published-posts.json', json.dumps({'posts': listing}, ensure_ascii=False, indent=2) + '\n')
-    write_if_changed(metadata_dir / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
+    write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
     print(f"Generated {len(entries)} pages and a sitemap with {len(entries) + len(STATIC_URLS)} URLs")
 
 
 if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--metadata-dir')
-    main(parser.parse_args().metadata_dir)
-
-
+    main()
