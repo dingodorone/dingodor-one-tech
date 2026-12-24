@@ -112,8 +112,10 @@ def main():
         write_if_changed(local, article_html(post, ORIGIN + path))
     if not entries:
         raise RuntimeError("No published posts returned; preserving existing pages and sitemap")
-    # No suppression of generated files: the WordPress API is the source of truth.
-    # Removing files can fail when GitHub Pages has already moved them.
+    # Remove only WordPress pages that are no longer published.
+    for old in OUTPUT.glob("*.html"):
+        if old not in current and old.name != "alarme-pg107.html":
+            old.unlink()
     entries.extend(sitemap_entries(ROOT))
     urls = [f"  <url><loc>{html.escape(ORIGIN + path, quote=True)}</loc></url>" for path in STATIC_URLS]
     urls += [f"  <url><loc>{ORIGIN + path}</loc><lastmod>{modified}</lastmod></url>" for path, modified in entries]
