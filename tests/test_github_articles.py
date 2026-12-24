@@ -55,7 +55,7 @@ class PublicationTests(unittest.TestCase):
         (self.root / 'brouillons').mkdir()
         (self.root / 'brouillons/secret.html').write_text('SECRET_DRAFT', encoding='utf-8')
         post = dict(ID=123, slug='wordpress', title='WordPress', excerpt='Test', content='<p>Publié</p>', date='2026-09-28T10:00:00Z')
-        with patch.object(build_articles, 'ROOT', self.root), patch.object(build_articles, 'OUTPUT', self.root / 'posts'), patch.object(build_articles, 'api_posts', return_value=[post]):
+        with patch.object(build_articles, 'ROOT', self.root), patch.object(build_articles, 'OUTPUT', self.root / 'posts'), patch.object(build_articles, 'api_posts', return_value=[post]), patch.object(build_articles, 'date_iso', return_value='2026-09-28'), patch.object(build_articles, 'write_if_changed', lambda *a, **k: None):
             build_articles.main()
         sitemap = (self.root / 'sitemap.xml').read_text(encoding='utf-8')
         self.assertIn('/publications/test.html', sitemap)
