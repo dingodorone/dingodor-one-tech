@@ -1,6 +1,23 @@
 {
   "deals": [
     {
+      "id": "aliexpress-entrepot-eu-300x250",
+      "message": "🇪🇺 **AliExpress** — Entrepôts européens, sans frais de douane\n\nCommandez via la boutique AliExpress depuis l'Europe et évitez les délais et droits de douane. Voir les offres sélectionnées (image 300×250) :",
+      "products": [
+        {
+          "url": "https://s.click.aliexpress.com/e/_c400E9ek?bz=300*250",
+          "title": "Offres AliExpress entrepôts européens sans frais de douane",
+          "image": "https://ae-pic-a1.aliexpress-media.com/kf/S71d4a2146c2342389f45dc197c586dc5f/300x250.png",
+          "width": 300,
+          "height": 250
+        }
+      ],
+      "date": "2026-12-31T13:55:51.035118+00:00",
+      "spotlight": true,
+      "expire_at": "2027-01-07T23:59:59+00:00",
+      "fingerprint": "8b617851c504f151fa8c1012b44b9f9c49ce58b4112bba80b32fe39125f9a73f"
+    },
+    {
       "id": "bon-plan-1981538|66.30|CN",
       "message": "🔥 **Banggood**\n\nSmart Tuya WiFi Security Alarm System\n\n💥 Code : **BGFRIDAY25**\n\n📉 66.30 €\n\n⏰ Valable jusqu'au 12-30\n\n📦 Catégorie : Alarm System\n\n[Voir l'offre Banggood](https://www.banggood.com/Smart-Tuya-WiFi-Security-Alarm-System-Kit-Wireless-GSM-Burglar-Alarm-Home-Anti-theft-Security-System-Assisted-with-Alexa-Google-p-1981538.html?cur_warehouse=CN&p=7L20141522745201504G)",
       "products": [
