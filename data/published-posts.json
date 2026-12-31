@@ -2,6 +2,33 @@
   "posts": [
     {
       "spotlight": true,
+      "ID": -100925493767887,
+      "title": "Installer des applications absentes du store sur une TV Samsung (Tizen)",
+      "slug": "installer-des-applications-sur-une-tv-samsung-tizen-steam-link-moonlight-kodi-jellyfin",
+      "date": "2026-12-31T11:58:33.368510+00:00",
+      "excerpt": "Récupérer sur une TV Samsung (Tizen) les applications absentes de la boutique Smart Hub — Steam Link (retirée), Moonlight, Kodi, Jellyfin, TizenTube — via le Mode développeur, Apps2Samsung, Tizen Studio ou SDB, sans APK ni Android.",
+      "featured_image": "/article-media/2e28cfe5284e127fc69aa4a73ab1ad6797682301f7960d32835f6a7fe6aa8657.png",
+      "categories": [
+        "Tutos"
+      ],
+      "tags": [
+        "Samsung",
+        "Tizen",
+        "TV",
+        "Moonlight",
+        "Kodi",
+        "Jellyfin",
+        "Steam Link",
+        "sideloading",
+        "Apps2Samsung",
+        "Mode développeur"
+      ],
+      "url": "/publications/installer-des-applications-sur-une-tv-samsung-tizen-steam-link-moonlight-kodi-jellyfin.html",
+      "source": "github",
+      "sha256": "692d09d45a9f9adaa3fc17330a45a7f99c20fbf925318077b55441235f38dfe3"
+    },
+    {
+      "spotlight": false,
       "ID": -164340392227696,
       "title": "Xiaomi HyperOS 4 : ce qu'on rajoute et ce qu'on vous enlève",
       "slug": "xiaomi-hyperos-4-ce-qu-on-rajoute-et-ce-qu-on-vous-enleve",
@@ -18,7 +45,7 @@
       ],
       "url": "/publications/xiaomi-hyperos-4-ce-qu-on-rajoute-et-ce-qu-on-vous-enleve.html",
       "source": "github",
-      "sha256": "5df802ac0efb2562f8e5b3ef869721601fd34e91211de35487121a5b9ce738a6"
+      "sha256": "cf7b25d1b7bb2d714a6946a4e2ec42b1fcf1896cb858c6faaece252b9553119b"
     },
     {
       "spotlight": false,
