@@ -234,6 +234,24 @@ async function enhancePromoPage(container) {
 
     };
 
+    container.insertAdjacentHTML('afterbegin', `
+      <aside class="promo-warehouse-banner" aria-label="Entrepôts européens sans frais de douane">
+        <div class="promo-warehouse-banner-text">
+          <strong>📦 Entrepôts européens, sans frais de douane</strong>
+          <p>Commandez via la boutique AliExpress depuis l'Europe et évitez les délais et droits de douane.</p>
+        </div>
+        <a class="promo-warehouse-banner-img" href="https://s.click.aliexpress.com/e/_c400E9ek?bz=300*250" target="_blank" rel="noopener sponsored" aria-label="Voir les offres AliExpress entrepôts européens">
+          <img width="300" height="250" src="https://ae-pic-a1.aliexpress-media.com/kf/S71d4a2146c2342389f45dc197c586dc5f/300x250.png" alt="Offres AliExpress entrepôts européens sans frais de douane" loading="lazy">
+        </a>
+      </aside>
+    `);
+    const bannerStyle = document.createElement('style');
+    bannerStyle.textContent = '.promo-warehouse-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;margin:0 0 24px;border:1px solid #ffcc80;border-radius:16px;background:linear-gradient(110deg,#fff8e1,#fff)}'
+      + '.promo-warehouse-banner-text strong{font-size:1.05rem}'
+      + '.promo-warehouse-banner-text p{margin:6px 0 0;color:#5a6270;font-size:.9rem}'
+      + '.promo-warehouse-banner-img img{width:100%;max-width:300px;height:auto;display:block;border-radius:8px}'
+      + '@media(max-width:680px){.promo-warehouse-banner{flex-direction:column;align-items:flex-start;gap:14px}.promo-warehouse-banner-img{width:100%;max-width:340px}.promo-warehouse-banner-img img{max-width:100%}}';
+    document.head.appendChild(bannerStyle);
     container.innerHTML = `<section class="promo-intro"><p class="promo-kicker">Codes promo et boutiques</p><h2>Trouvez votre code en quelques secondes</h2><p>Recherchez une boutique ou filtrez par pays. Les codes arrivés à expiration sont automatiquement retirés de la liste.</p></section>
 
       <section class="promo-tools" aria-label="Rechercher et filtrer les codes promo">
@@ -428,7 +446,25 @@ async function showPartners(container) {
 
   const partners = Array.isArray(data.partners) ? data.partners : [];
 
-  container.innerHTML = `<section class="promo-intro"><p class="promo-kicker">Boutiques partenaires</p><h2>Soutenir Dingodor One Tech sans payer plus cher</h2><p>Choisissez votre boutique parmi nos partenaires.</p></section><div class="promo-grid">${partners.map(partner => `<article class="promo-card store-card"><div class="promo-card-top"><span class="promo-shop">${esc(partner.icon || '🛒')} ${esc(partner.name)}</span></div><h2>${esc(partner.description || '')}</h2><a class="promo-link" href="${esc(partner.url)}" target="_blank" rel="noopener sponsored">Accéder à la boutique <span aria-hidden="true">→</span></a></article>`).join('')}</div><p class="promo-disclosure">Liens affiliés : une commission peut soutenir Dingodor One Tech sans augmentation du prix pour vous.</p>`;
+  container.insertAdjacentHTML('afterbegin', `
+      <aside class="promo-warehouse-banner" aria-label="Entrepôts européens sans frais de douane">
+        <div class="promo-warehouse-banner-text">
+          <strong>📦 Entrepôts européens, sans frais de douane</strong>
+          <p>Commandez via la boutique AliExpress depuis l'Europe et évitez les délais et droits de douane.</p>
+        </div>
+        <a class="promo-warehouse-banner-img" href="https://s.click.aliexpress.com/e/_c400E9ek?bz=300*250" target="_blank" rel="noopener sponsored" aria-label="Voir les offres AliExpress entrepôts européens">
+          <img width="300" height="250" src="https://ae-pic-a1.aliexpress-media.com/kf/S71d4a2146c2342389f45dc197c586dc5f/300x250.png" alt="Offres AliExpress entrepôts européens sans frais de douane" loading="lazy">
+        </a>
+      </aside>
+    `);
+    const bannerStyle = document.createElement('style');
+    bannerStyle.textContent = '.promo-warehouse-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;margin:0 0 24px;border:1px solid #ffcc80;border-radius:16px;background:linear-gradient(110deg,#fff8e1,#fff)}'
+      + '.promo-warehouse-banner-text strong{font-size:1.05rem}'
+      + '.promo-warehouse-banner-text p{margin:6px 0 0;color:#5a6270;font-size:.9rem}'
+      + '.promo-warehouse-banner-img img{width:100%;max-width:300px;height:auto;display:block;border-radius:8px}'
+      + '@media(max-width:680px){.promo-warehouse-banner{flex-direction:column;align-items:flex-start;gap:14px}.promo-warehouse-banner-img{width:100%;max-width:340px}.promo-warehouse-banner-img img{max-width:100%}}';
+    document.head.appendChild(bannerStyle);
+    container.innerHTML = `<section class="promo-intro"><p class="promo-kicker">Boutiques partenaires</p><h2>Soutenir Dingodor One Tech sans payer plus cher</h2><p>Choisissez votre boutique parmi nos partenaires.</p></section><div class="promo-grid">${partners.map(partner => `<article class="promo-card store-card"><div class="promo-card-top"><span class="promo-shop">${esc(partner.icon || '🛒')} ${esc(partner.name)}</span></div><h2>${esc(partner.description || '')}</h2><a class="promo-link" href="${esc(partner.url)}" target="_blank" rel="noopener sponsored">Accéder à la boutique <span aria-hidden="true">→</span></a></article>`).join('')}</div><p class="promo-disclosure">Liens affiliés : une commission peut soutenir Dingodor One Tech sans augmentation du prix pour vous.</p>`;
 
 }
 
