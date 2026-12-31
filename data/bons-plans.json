@@ -2,6 +2,23 @@
   "updated": "2026-12-31",
   "deals": [
     {
+      "id": "aliexpress-entrepot-eu-promo-2027",
+      "message": "🇪🇺 **AliExpress** — Entrepôts européens, sans frais de douane\n\nCommandez via la boutique AliExpress depuis l'Europe et évitez les délais et droits de douane. Voir les offres sélectionnées :",
+      "products": [
+        {
+          "url": "https://s.click.aliexpress.com/e/_c400E9ek?bz=300*250",
+          "title": "Offres AliExpress entrepôts européens sans frais de douane",
+          "image": "/bon-plan-media/f406751cbbe8fd3396cba826a2a33ab26096abdc071be45a966f92cca400f5a6.png",
+          "width": 600,
+          "height": 200
+        }
+      ],
+      "date": "2026-12-31T15:00:00Z",
+      "spotlight": true,
+      "expire_at": "2027-01-07T23:59:59+00:00",
+      "fingerprint": "aliexpress-entrepot-eu-promo-2027"
+    },
+    {
       "id": "bon-plan-10004706",
       "message": "🔥 **GeekBuying**\n\nAIRSEEKERS TRON Robot Tondeuse, Navigation RTK + VIO + Vision 3D, Batterie 15Ah, Rendement 200m²/h, Largeur de Coupe 300\n\n💥 Code : **AIRSEEK01**\n\n📉 1279.00 € au lieu de 1699.00 € (soit 420 € d'économie)\n\n⏰ Valable jusqu'au 2027-06-30\n\n📦 Catégorie : Maison & jardin\n\n[Voir l'offre GeekBuying](https://fr.geekbuying.com/item/AIRSEEKERS-TRON-Tondeuse-gazon-robotis-e-10004706.html?idev_id=1151)",
       "products": [
