@@ -1,0 +1,179 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg?v=maison-1" type="image/svg+xml"><link rel="canonical" href="https://dingodoronetech.eu.org/publications/installer-des-applications-sur-une-tv-samsung-tizen-steam-link-moonlight-kodi-jellyfin.html"><meta name="description" content="Guide illustré : installer sur une TV Samsung (Tizen) les applications manquantes de la boutique Smart Hub — Steam Link, Moonlight, Kodi, Jellyfin — via le Mode développeur et le sideloading .wgt/.tpk, sans APK ni Android.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dingodor One Tech"><meta property="og:title" content="Installer des apps absentes du Smart Hub sur une TV Samsung (Tizen) : Steam Link, Moonlight, Kodi, Jellyfin"><meta property="og:description" content="Guide illustré : installer sur une TV Samsung (Tizen) les applications manquantes de la boutique Smart Hub — Steam Link, Moonlight, Kodi, Jellyfin — via le Mode développeur et le sideloading .wgt/.tpk, sans APK ni Android."><meta property="og:url" content="https://dingodoronetech.eu.org/publications/installer-des-applications-sur-une-tv-samsung-tizen-steam-link-moonlight-kodi-jellyfin.html">
+<title>Installer des apps absentes du Smart Hub sur une TV Samsung (Tizen) : Steam Link, Moonlight, Kodi, Jellyfin — Dingodor One Tech</title><link rel="stylesheet" href="/content.css?v=18-nav-line"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Installer des applications absentes du store sur une TV Samsung (Tizen)", "datePublished": "2026-12-31T11:58:33.368510+00:00", "dateModified": "2026-12-31T11:58:33.368510+00:00", "author": {"@type": "Person", "name": "Dingodor One Tech"}, "publisher": {"@type": "Organization", "name": "Dingodor One Tech", "url": "https://dingodoronetech.eu.org/", "logo": {"@type": "ImageObject", "url": "https://dingodoronetech.eu.org/logo-maison.svg"}}, "mainEntityOfPage": "https://dingodoronetech.eu.org/publications/installer-des-applications-sur-une-tv-samsung-tizen-steam-link-moonlight-kodi-jellyfin.html", "description": "Récupérer sur une TV Samsung (Tizen) les applications absentes de la boutique Smart Hub — Steam Link (retirée), Moonlight, Kodi, Jellyfin, TizenTube — via ", "articleSection": ["Tutos"], "keywords": ["Samsung", "Tizen", "TV", "Moonlight", "Kodi", "Jellyfin", "Steam Link", "sideloading", "Apps2Samsung", "Mode développeur"]}</script><meta property="og:image" content="https://dingodoronetech.eu.org/article-media/2e28cfe5284e127fc69aa4a73ab1ad6797682301f7960d32835f6a7fe6aa8657.png"><style>
+.wp-content table{border-collapse:collapse;width:100%;table-layout:auto;margin:1.5em 0}.wp-content td,.wp-content th{border:1px solid #d6e3e5;padding:14px 16px;overflow-wrap:normal;word-break:normal;hyphens:none;vertical-align:top}.wp-content th{background:#eaf4f3;text-align:left}.wp-content blockquote{border-left:4px solid #168675;margin:1em 0;padding:12px 22px;background:#eef6f4}.wp-content pre{white-space:pre-wrap;background:#eef1f3;padding:16px}
+.wp-content figure.dt-photo{max-width:100%;box-sizing:border-box;margin-top:1.5em;margin-bottom:1.5em;padding:0;clear:both}
+.wp-content figure.dt-photo img{display:block;width:100%;max-width:100%;height:auto;margin:0;border-radius:10px}
+.wp-content figure.dt-photo.dt-align-left{margin-left:0;margin-right:auto}
+.wp-content figure.dt-photo.dt-align-center{margin-left:auto;margin-right:auto}
+.wp-content figure.dt-photo.dt-align-right{margin-left:auto;margin-right:0}
+.wp-content figure.dt-photo figcaption{text-align:center;font-size:.9em;line-height:1.5;color:#62717e;margin-top:.65em;overflow-wrap:anywhere}
+.wp-content figure.dt-photo.dt-width-10{width:10%}.wp-content figure.dt-photo.dt-width-11{width:11%}.wp-content figure.dt-photo.dt-width-12{width:12%}.wp-content figure.dt-photo.dt-width-13{width:13%}.wp-content figure.dt-photo.dt-width-14{width:14%}.wp-content figure.dt-photo.dt-width-15{width:15%}.wp-content figure.dt-photo.dt-width-16{width:16%}.wp-content figure.dt-photo.dt-width-17{width:17%}.wp-content figure.dt-photo.dt-width-18{width:18%}.wp-content figure.dt-photo.dt-width-19{width:19%}.wp-content figure.dt-photo.dt-width-20{width:20%}.wp-content figure.dt-photo.dt-width-21{width:21%}.wp-content figure.dt-photo.dt-width-22{width:22%}.wp-content figure.dt-photo.dt-width-23{width:23%}.wp-content figure.dt-photo.dt-width-24{width:24%}.wp-content figure.dt-photo.dt-width-25{width:25%}.wp-content figure.dt-photo.dt-width-26{width:26%}.wp-content figure.dt-photo.dt-width-27{width:27%}.wp-content figure.dt-photo.dt-width-28{width:28%}.wp-content figure.dt-photo.dt-width-29{width:29%}.wp-content figure.dt-photo.dt-width-30{width:30%}.wp-content figure.dt-photo.dt-width-31{width:31%}.wp-content figure.dt-photo.dt-width-32{width:32%}.wp-content figure.dt-photo.dt-width-33{width:33%}.wp-content figure.dt-photo.dt-width-34{width:34%}.wp-content figure.dt-photo.dt-width-35{width:35%}.wp-content figure.dt-photo.dt-width-36{width:36%}.wp-content figure.dt-photo.dt-width-37{width:37%}.wp-content figure.dt-photo.dt-width-38{width:38%}.wp-content figure.dt-photo.dt-width-39{width:39%}.wp-content figure.dt-photo.dt-width-40{width:40%}.wp-content figure.dt-photo.dt-width-41{width:41%}.wp-content figure.dt-photo.dt-width-42{width:42%}.wp-content figure.dt-photo.dt-width-43{width:43%}.wp-content figure.dt-photo.dt-width-44{width:44%}.wp-content figure.dt-photo.dt-width-45{width:45%}.wp-content figure.dt-photo.dt-width-46{width:46%}.wp-content figure.dt-photo.dt-width-47{width:47%}.wp-content figure.dt-photo.dt-width-48{width:48%}.wp-content figure.dt-photo.dt-width-49{width:49%}.wp-content figure.dt-photo.dt-width-50{width:50%}.wp-content figure.dt-photo.dt-width-51{width:51%}.wp-content figure.dt-photo.dt-width-52{width:52%}.wp-content figure.dt-photo.dt-width-53{width:53%}.wp-content figure.dt-photo.dt-width-54{width:54%}.wp-content figure.dt-photo.dt-width-55{width:55%}.wp-content figure.dt-photo.dt-width-56{width:56%}.wp-content figure.dt-photo.dt-width-57{width:57%}.wp-content figure.dt-photo.dt-width-58{width:58%}.wp-content figure.dt-photo.dt-width-59{width:59%}.wp-content figure.dt-photo.dt-width-60{width:60%}.wp-content figure.dt-photo.dt-width-61{width:61%}.wp-content figure.dt-photo.dt-width-62{width:62%}.wp-content figure.dt-photo.dt-width-63{width:63%}.wp-content figure.dt-photo.dt-width-64{width:64%}.wp-content figure.dt-photo.dt-width-65{width:65%}.wp-content figure.dt-photo.dt-width-66{width:66%}.wp-content figure.dt-photo.dt-width-67{width:67%}.wp-content figure.dt-photo.dt-width-68{width:68%}.wp-content figure.dt-photo.dt-width-69{width:69%}.wp-content figure.dt-photo.dt-width-70{width:70%}.wp-content figure.dt-photo.dt-width-71{width:71%}.wp-content figure.dt-photo.dt-width-72{width:72%}.wp-content figure.dt-photo.dt-width-73{width:73%}.wp-content figure.dt-photo.dt-width-74{width:74%}.wp-content figure.dt-photo.dt-width-75{width:75%}.wp-content figure.dt-photo.dt-width-76{width:76%}.wp-content figure.dt-photo.dt-width-77{width:77%}.wp-content figure.dt-photo.dt-width-78{width:78%}.wp-content figure.dt-photo.dt-width-79{width:79%}.wp-content figure.dt-photo.dt-width-80{width:80%}.wp-content figure.dt-photo.dt-width-81{width:81%}.wp-content figure.dt-photo.dt-width-82{width:82%}.wp-content figure.dt-photo.dt-width-83{width:83%}.wp-content figure.dt-photo.dt-width-84{width:84%}.wp-content figure.dt-photo.dt-width-85{width:85%}.wp-content figure.dt-photo.dt-width-86{width:86%}.wp-content figure.dt-photo.dt-width-87{width:87%}.wp-content figure.dt-photo.dt-width-88{width:88%}.wp-content figure.dt-photo.dt-width-89{width:89%}.wp-content figure.dt-photo.dt-width-90{width:90%}.wp-content figure.dt-photo.dt-width-91{width:91%}.wp-content figure.dt-photo.dt-width-92{width:92%}.wp-content figure.dt-photo.dt-width-93{width:93%}.wp-content figure.dt-photo.dt-width-94{width:94%}.wp-content figure.dt-photo.dt-width-95{width:95%}.wp-content figure.dt-photo.dt-width-96{width:96%}.wp-content figure.dt-photo.dt-width-97{width:97%}.wp-content figure.dt-photo.dt-width-98{width:98%}.wp-content figure.dt-photo.dt-width-99{width:99%}.wp-content figure.dt-photo.dt-width-100{width:100%}.wp-content .dt-video{margin:1.5em auto;width:100%;max-width:900px}.wp-content .dt-video iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}.wp-content .dt-video video{display:block;width:100%;max-height:75vh;background:#000}.wp-content .dt-video figcaption{text-align:center;color:#62717e}.wp-content .dt-video p{font-size:.9em}.wp-content .dt-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.wp-content .dt-buttons a{display:inline-block;background:#0879ed;color:white;padding:12px 18px;border-radius:10px;text-decoration:none}.wp-content .dt-callout,.wp-content .dt-toc{background:#edf6ff;border-left:4px solid #0879ed;padding:20px;margin:20px 0}.wp-content .dt-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}.wp-content .dt-text-sm{font-size:.9em}.wp-content .dt-text-lg{font-size:1.25em}.wp-content .dt-text-xl{font-size:1.6em}.wp-content .dt-font-serif{font-family:Georgia,"Times New Roman",serif}.wp-content .dt-font-mono{font-family:Consolas,"Courier New",monospace}</style></head>
+<body data-view="github-post" data-post-id="-100925493767887"><a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Dingodor <strong>One Tech</strong></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="/">Accueil</a><a href="/articles.html">Articles</a><a href="/guide-camera.html">Guide caméra</a><a href="/page.html?slug=code-promo-2">Codes promo</a><a href="/deal-special-dingo.html">Deal Dingo</a><a href="/partenaires.html">Partenaires</a><a class="nav-contact" href="/page.html?slug=contact">✉ Contact</a></nav></header>
+<main id="contenu" class="article-wrap"><header class="article-head"><a class="back" href="/articles.html">← Tous les articles</a><h1>Installer des applications absentes du store sur une TV Samsung (Tizen)</h1><p class="meta"><time datetime="2026-12-31">2026-12-31</time></p></header><article id="wp-content" class="wp-content"><figure><img src="/article-media/2e28cfe5284e127fc69aa4a73ab1ad6797682301f7960d32835f6a7fe6aa8657.png" alt=""></figure><p>Une TV Samsung ne propose que ce que Samsung (ou des éditeurs certifiés) autorise dans la boutique Smart Hub. Or certaines applications n&#x27;y ont <strong>jamais existé</strong> Moonlight, Kodi, Jellyfin  et d&#x27;autres en ont été <strong>retirées</strong> Steam Link, arrêté en 2023. Ce guide montre comment les récupérer malgré tout, en exploitant le Mode développeur de Tizen et des paquets communautaires.</p>
+<figure class="dt-photo dt-align-center dt-width-60"><img src="/article-media/4cd784dbb16626eb903dea5ebbf94a97c63b12bc66ce3689f3779d70ed155b43.png" alt="Panneau Apps du Smart Hub Samsung"></figure>
+<figure class="dt-photo dt-align-center dt-width-30"><img src="/article-media/4dc80a54fdd23b0ac774060109539ae6a3d522644353a3374bf6708aa7ce639e.jpg" alt="Télécommande Samsung SolarCell avec pavé numérique"></figure>
+
+<h2>1. Le constat : une boutique fermée, des applications manquantes</h2>
+<p>Les TV Samsung tournent sous <strong>Tizen</strong>, pas sous Android : les fichiers <code>.apk</code> et le Play Store ne s&#x27;y installent pas. Même sans APK, la boutique officielle reste un catalogue filtré par Samsung. Résultat : si une application n&#x27;est pas certifiée, elle n&#x27;y figure pas et rien ne garantit qu&#x27;elle y restera.</p>
+<figure class="dt-photo dt-align-center dt-width-50"><img src="/article-media/2e28cfe5284e127fc69aa4a73ab1ad6797682301f7960d32835f6a7fe6aa8657.png" alt="Écran d&#x27;accueil Tizen avec apps de streaming"></figure>
+
+<table>
+<tbody>
+<tr><th>Situation</th><th>Exemple</th><th>Pourquoi elle n&#x27;est pas dans la boutique</th></tr>
+<tr><td><strong>Absente par nature</strong></td><td>Moonlight, Kodi, Jellyfin, TizenTube</td><td>Projets open source ou tiers non certifiés par Samsung ; absence de partenariat.</td></tr>
+<tr><td><strong>Retirée après coup</strong></td><td>Steam Link (Samsung)</td><td>Application hébergée par Samsung, désactivée fin 2023 à l&#x27;arrêt du support du plugin associé.</td></tr>
+</tbody>
+</table>
+
+<p><strong>Le point clé</strong> : dans les deux cas, la voie est la même, le <strong>sideloading</strong>. On active le Mode développeur sur la TV, puis on pousse depuis un ordinateur ou un téléphone un paquet Tizen (<code>.wgt</code> ou <code>.tpk</code>) signé. L&#x27;application apparaît alors dans Apps → Récemment installées. <strong>Un fichier APK ne résoudra rien ici</strong> : Tizen ne le prend pas en charge.</p>
+
+<h2>2. Ce qu&#x27;on peut récupérer, et sous quelle forme</h2>
+<p>Voici les applications couramment recherchées sur une TV Samsung et leur statut. Elles ne se récupèrent pas toutes de la même manière : certaines disposent d&#x27;un build communautaire prêt à l&#x27;emploi, d&#x27;autres nécessitent un serveur dédié sur le réseau.</p>
+<ul>
+<li><strong>Steam Link</strong> (retirée de la boutique) permet de jouer a ses jeux steam et autres très facilement sur sa TV (streaming de jeu vidéo): désactivée par Samsung fin 2023 ; certains utilisateurs se tournent vers une alternative non officielle Tizen Steam Link le launcher , la boutique steam sert de serveur directement.</li>
+<li><strong>Moonlight</strong> (jamais proposée dans la boutique) permet de jouer a ses jeux PC sur sa TV : client de streaming open source. Build Tizen <code>.wgt</code> (dépôt <em>moonlight-chrome-tizen</em>), exigeant généralement Tizen 5.5+ et un serveur <strong>Sunshine</strong> côté PC.</li>
+<li><strong>Kodi</strong> (jamais proposée dans la boutique Samsung) : pas de portage Tizen officiel. On utilise le wrapper <strong>Chorus2-tizen</strong>, qui transforme la TV en client d&#x27;un serveur Kodi sur le réseau.</li>
+<li><strong>Jellyfin</strong> (communautaire) : 
+est un serveur multimédia gratuit et open source qui transforme vos propres films, séries, photos et musiques en un « Netflix maison » accessible sur tous vos écrans, sans abonnement ni dépendance au cloud.
+
+Client Tizen <code>.wgt</code> mentionné via Apps2Samsung ; nécessite un serveur Jellyfin (PC ou NAS). </li>
+<li><strong>TizenTube / TizenBrew</strong> (communautaire) : YouTube modifié (blocage des pubs, SponsorBlock) et gestionnaire d&#x27;applications permettant l&#x27;installation sans passer systématiquement par Tizen Studio.</li></ul><div><figure class="dt-photo dt-align-center dt-width-70"><img src="/article-media/e41ca0c1e6ae23354a7be46b89306cefcb0326e545aeacfac5134a462b8e291e.webp" alt="moonlight et steam link installer sur ma tv"></figure><p>
+<span style="color:rgb(251, 251, 251);font-size:14px;font-style:normal;font-weight:400;background-color:rgb(42, 46, 53)">À retenir : Moonlight, Kodi et Jellyfin fonctionnent en architecture client-serveur : l’application sur la TV n’est que l’interface d’affichage. Il faut un serveur actif en amont (Sunshine pour Moonlight sur le PC de jeu, Kodi ou Jellyfin sur un PC ou NAS). Sans serveur, l’installation ne suffit pas à afficher du contenu.</span>
+
+</p><br></div><h2>Comment installer une application sur sa TV ?</h2>
+
+<h2>Activer le Mode développeur (la clé de tout)</h2>
+<p>Toutes les méthodes de récupération (Apps2Samsung, Tizen Studio, SDB manuel) reposent sur l&#x27;activation du Mode développeur sur la TV. C&#x27;est l&#x27;option qui autorise l&#x27;ordinateur à se connecter via SDB (port 26101) et à pousser un paquet. L&#x27;opération se fait une fois par TV avec la télécommande.</p><h2>Prérequis</h2>
+<ul>
+<li>La TV et l&#x27;ordinateur sont sur le <strong>même réseau local</strong> (même sous-réseau internet, par exemple <code>192.168.1.10 pour la TV et  192.168.1.68 pour le PC </code>).</li>
+<li>Vous connaissez l&#x27;adresse IP locale de votre ordinateur (pas celle de la TV) : <code>ipconfig</code> sous Windows, <code>ifconfig</code> ou <code>ip a</code> sous Linux/macOS.</li>
+<li>Le firmware de la TV est à jour (Paramètres → Support → Mise à jour logicielle).</li>
+</ul>
+
+<h3>Activation (menu officiel Samsung)</h3>
+<ol>
+<li>Ouvrir le panneau Apps du Smart Hub via le bouton Accueil de la télécommande, puis sélectionner Apps.</li>
+<li>Composer <strong>1 2 3 4 5</strong> sur le pavé numérique (depuis une application visible) pour ouvrir la fenêtre Mode développeur.</li>
+<li>Basculer Mode développeur sur <strong>Activé</strong>.</li>
+<li>Saisir l&#x27;adresse IP du PC hôte (celui qui poussera les paquets, ex. <code>192.168.x.xx</code>), puis valider avec OK.</li>
+<li>Redémarrer la TV (maintenir le bouton d&#x27;alimentation environ 2 secondes pour éteindre, puis rallumer).</li>
+<li>Vérifier que la mention <em>Develop Mode</em> apparaît en haut du panneau Apps.</li></ol><div><figure><img src="/article-media/cdd7f78c659f29d08bc91b3ee88b491f0026c1af4f8f99e92da730a9d5111d49.webp" alt="apps sur ma tv"></figure><p>
+
+
+</p><figure><img src="/article-media/8aab7fd93da9a37fdd77bac16aa8655d7d6077ba7eb6a67b2bbd554a8d0f677c.webp" alt="tapé 12345 dans app menu développeur apparait"></figure></div><ol>
+</ol>
+
+
+
+
+<p><strong>Piège classique « Instant On »</strong> : avec la veille rapide, un simple arrêt/redémarrage n&#x27;applique pas toujours le Mode développeur. Effectuez un <strong>vrai cycle électrique</strong> : débranchez la TV pendant 30 secondes, rebranchez, puis rallumez afin que le serveur SDB démarre proprement.</p>
+
+<p><strong>Ce que fait réellement ce mode</strong> : ce n&#x27;est pas l&#x27;équivalent d&#x27;un « sources inconnues » Android. Il ne débloque pas les APK et ne roote pas la TV ; il autorise uniquement SDB à accepter une connexion depuis l&#x27;IP indiquée pour installer des paquets Tizen signés. Tout paquet non signé est rejeté.</p>
+
+<figure class="dt-photo dt-align-center dt-width-70"><img src="/article-media/ce0aa316de5f78169131042aaa6bb23232c280947fa32b9ce78dea4f9d8ad781.png" alt="Bases du réseau Ethernet"></figure>
+
+<h2>Installer une application absente de la boutique</h2><div><figure class="dt-photo dt-align-center dt-width-50"><img src="/article-media/050d46c34ca5fd1bf68c5118b3621387d1c2a40ebd7ec2f45bad34f81a60c102.webp" alt="Store App2Samsung"></figure><p><br></p><br></div>
+
+
+
+
+<h3>
+</h3><h3><b>Option 1 :</b>  Installer <a href="https://apps2samsung.madebypatrick.nl/" target="_blank" rel="noopener noreferrer">Apps2Samsung</a> sur votre PC ou sur votre téléphone (méthode la plus simple)</h3><div><figure class="dt-photo dt-align-center dt-width-25"><img src="/article-media/763046ad70a834564b47f2ac1b1b261b434e9dfa7a8d01521f27feaec39558b6.webp" alt="application téléphone"></figure><h3><a href="https://apps2samsung.madebypatrick.nl/">Apps2Samsung </a> 
+est un utilitaire multiplateforme (Windows, macOS, Linux, Android, iOS) qui détecte la TV, gère la signature via compte Samsung et déploie l&#x27;application. Son catalogue communautaire regroupe notamment des projets comme Moonlight, Jellyfin ou TizenTube.
+
+</h3></div><p>
+<b>Personnellement, j&#x27;utilise ce store alternatif créé par le développeur néerlandais Patrick Stel, et ça fonctionne très bien.</b></p><p><b></b></p><figure class="dt-photo dt-align-center dt-width-50"><img src="/article-media/faf25fcff6b5a20530b879091e325e8ccfa14ce7d723885374f0c826b7e5ffe6.webp" alt="app2Samsung directement sur TV"></figure><p><b><br></b></p>
+<ol>
+<li><strong>Télécharger et installer </strong><a href="https://apps2samsung.madebypatrick.nl/" target="_blank" rel="noopener noreferrer">Apps2Samsung</a> (ex. <code>Apps2Samsung-win-x64.msi</code> ou l&#x27;archive portable <code>.zip</code> depuis la page de <a href="https://apps2samsung.madebypatrick.nl/" target="_blank" rel="noopener noreferrer">release</a>).</li>
+<li><strong>Lancer l&#x27;application</strong> : elle scanne le réseau local et affiche la TV (ex. <code>192.168.31.57</code>).</li>
+<li><strong>Sélectionner la TV et cliquer sur Connecter</strong> (si la connexion SDB échoue, revérifiez la section 3).</li>
+<li><strong>Choisir l&#x27;application dans le catalogue</strong> (ex. Moonlight) puis lancer le téléchargement et l&#x27;installation du <code>.wgt</code>.</li>
+<li><strong>Renseigner un compte Samsung</strong> si demandé : les modèles récents exigent une signature associée à un compte (gratuit sur samsung.com).</li>
+<li><strong>Retrouver l&#x27;icône</strong> dans Apps → Récemment installées.</li>
+</ol>
+<p>Attention une seul adresse IP est accepté par votre TV on ne peux pas utiliser le store sur son pc et son téléphone en même temps vous aller devoir  changer l&#x27;adresse IP sur votre télé. Le store App2Samsung peut être installer directement sur votre TV depuis votre PC ou téléphone via le store comme application .</p><p><br></p>
+
+<h3>Option 2 : <a href="https://developer.samsung.com/smarttv/develop/tools/tizen-studio.html" target="_blank" rel="noopener noreferrer">Tizen Studio</a> (approche développeur, paquets .tpk)</h3>
+<ol>
+<li><strong>Installer </strong><a href="https://developer.samsung.com/smarttv/develop/tools/tizen-studio.html" target="_blank" rel="noopener noreferrer">Tizen Studio</a> depuis developer.tizen.org en cochant les extensions TV et les outils de certificat Samsung.</li>
+<li><strong>Ouvrir le Device Manager</strong> et ajouter la TV comme appareil distant avec son IP.</li>
+<li><strong>Créer un certificat de test</strong> dans le Certificate Manager (compte Samsung requis), puis signer le <code>.tpk</code> ou <code>.wgt</code>.</li>
+<li><strong>Déployer</strong> via Run on Device ou en ligne de commande : <code>tizen install -n monapp.tpk</code> après connexion SDB.</li>
+</ol>
+
+<h3>Option 3 : SDB manuel (CLI, sans IDE)</h3>
+<ol>
+<li><strong>Récupérer le paquet</strong> (<code>.wgt</code> ou <code>.tpk</code>) de l&#x27;application souhaitée (moonlight-chrome-tizen, Jellyfin, Chorus2-tizen, TizenTube).</li>
+<li><strong>Installer les outils SDB et le CLI Tizen</strong> (via Tizen Studio ou le paquet standalone Samsung).</li>
+<li><strong>Se connecter à la TV</strong> :</li>
+</ol>
+<pre>sdb connect 192.168.31.57:26101
+sdb devices
+# La TV doit apparaître avec le statut « device »</pre>
+<p><strong>Installer le paquet</strong> :</p>
+<pre>tizen install -n ./Moonlight.wgt -t 192.168.x.xx</pre>
+<p>L&#x27;icône apparaît généralement sur la TV en 1 à 2 minutes.</p>
+
+
+
+
+<p><strong>Certificat Samsung sur Tizen 5.5+</strong> : sur les générations récentes, Samsung impose une signature liée à un compte pour les paquets poussés via SDB. En cas d&#x27;erreur de vérification de certificat, privilégiez un outil qui automatise la signature ou générez un certificat de test dans Tizen Studio.</p>
+
+<h3>Après l&#x27;installation : configuration rapide</h3>
+<ul>
+<li><strong>Moonlight</strong> : installer <a href="https://lizardbyte.github.io/sunshine/">Sunshine</a> sur le PC, ajouter l&#x27;IP du PC dans Moonlight sur la TV, puis saisir le code PIN affiché côté Sunshine.</li>
+<li><strong>Kodi (Chorus2-tizen)</strong> : activer l&#x27;interface web et l&#x27;authentification sur le serveur Kodi (PC/NAS), puis renseigner l&#x27;IP, le port et les identifiants dans l&#x27;application TV.</li>
+<li><strong>Jellyfin</strong> : démarrer le serveur Jellyfin sur le PC/NAS, puis saisir l&#x27;adresse et le port dans le client TV.</li>
+</ul>
+
+<h2>5. Dépannage</h2>
+
+<table>
+<tbody>
+<tr><th>Symptôme</th><th>Cause probable</th><th>Correction</th></tr>
+<tr><td>TV absente dans Apps2Samsung</td><td>Mode dev inactif, IP erronée ou redémarrage incomplet</td><td>Vérifier l&#x27;IP du PC et débranché 30sec TV et Box Wifi </td></tr>
+<tr><td>Connexion SDB refusée</td><td>Démon SDB non relancé (Instant On)</td><td>Débrancher la TV 30 s, rebrancher, puis retenter.</td></tr>
+<tr><td>« 403 Forbidden » sur <code>http://IP_TV:8080</code></td><td>Accès restreint à l&#x27;IP autorisée</td><td>Comportement normal ; utiliser SDB sur le port 26101.</td></tr>
+<tr><td>Échec d&#x27;installation (certificat)</td><td>Paquet non signé par un compte Samsung</td><td>Passer par Apps2Samsung ou signer via Tizen Studio.</td></tr>
+<tr><td>Plantage au lancement</td><td>Firmware ou version Tizen trop ancienne</td><td>Vérifier la version dans Paramètres → Support → Informations.</td></tr>
+<tr><td>Mode dev non conservé après veille</td><td>Effet Instant On</td><td>Débrancher/rebrancher électriquement la TV.</td></tr>
+<tr><td>Refus après changement d&#x27;IP</td><td>Bail DHCP renouvelé sur le PC</td><td>Fixer une IP (réservation DHCP) ou revalider le Mode dev.</td></tr>
+<tr><td>Écran vide après installation</td><td>Serveur absent ou mal renseigné</td><td>Démarrer Sunshine/Kodi/Jellyfin et vérifier l&#x27;adresse.</td></tr>
+</tbody>
+</table>
+
+<p><strong>Sur les firmwares récents</strong> (ex. générations 2026 / Tizen récent), certaines entrées peuvent être masquées par défaut : le code <code>12345</code> dans le panneau Apps reste le point d&#x27;entrée habituel, sous réserve d&#x27;un firmware à jour et d&#x27;un redémarrage électrique complet.</p>
+
+<h2>6. FAQ</h2>
+<p><strong>Puis-je installer Google Play ou des APK Android sur ma TV Samsung ?</strong><br>Non. Tizen n&#x27;est pas Android : aucun APK ne s&#x27;y installe. Pour des applications Android, le plus simple reste un boîtier ou stick externe (Google TV / Android TV, Fire TV, etc.) branché en HDMI.</p>
+
+<p><strong>Pourquoi Steam Link a-t-elle disparu de ma TV Samsung ?</strong><br>L&#x27;application était liée à un support/plugin abandonné côté Samsung fin 2023. À défaut de stick externe, l&#x27;alternative la plus répandue reste le couple <strong>Moonlight + Sunshine</strong> en sideload.</p>
+
+<p><strong>Kodi existe-t-il officiellement pour Samsung ?</strong><br>Non, il n&#x27;y a pas de portage Tizen officiel. Chorus2-tizen agit comme une interface cliente vers un serveur Kodi réseau ; le décodage matériel fonctionne selon le modèle, mais certains greffons (DRM, PVR, schémas <code>plugin://</code>) peuvent être limités.</p>
+
+<p><strong>Le Mode développeur reste-t-il actif indéfiniment ?</strong><br>En règle générale oui, hors réinitialisation usine. Une mise à jour logicielle peut nécessiter un redémarrage électrique pour relancer SDB.</p>
+
+<p><strong>Dois-je créer un compte Samsung ?</strong><br>Pas pour l&#x27;accès réseau de base, mais oui pour signer les paquets sur les versions récentes (Tizen 5.5+). Le compte est gratuit (samsung.com).</p>
+
+<p><strong>Comment supprimer une application sideloadée ?</strong><br>Comme pour une application de la boutique : dans le panneau Apps, appui long sur l&#x27;icône → « Supprimer ».</p>
+
+<p><strong>Ma TV est sous Tizen 4.0 (2019 ou avant). Ça marche encore ?</strong><br>Le Mode dev fonctionne, mais les applications ciblées (Moonlight, Jellyfin) exigent souvent Tizen 5.0+/5.5+. Vérifiez la version Tizen (Paramètres → Support → Informations). </p>
+
+<p><strong>Y a-t-il un risque à activer le Mode dev ?</strong><br>Le Mode dev n&#x27;ouvre aucun backdoor au sens fort : il n&#x27;autorise qu&#x27;une seule IP hôte et les applications restent signées. Le vrai risque, c&#x27;est de sideloader une application non fiable. Restez sur des projets reconnus. Évitez les applications « IPTV » de sources douteuses.</p><p><br></p><h2>
+<b>Si vous avez une très vieille télé, pensez à vous acheter une box Android TV. Si c&#x27;est pour faire du streaming de jeux vidéo et jouer à vos jeux PC sur votre télé, la Nvidia Shield TV reste le meilleur choix ; pour le reste, les autres box feront l&#x27;affaire.</b>
+
+</h2><div>Si besoin d&#x27;aide ou d&#x27;un conseil personnalisé gratuit <a href="https://dingodoronetech.eu.org/page.html?slug=contact" target="_blank" rel="noopener noreferrer">Formulaire de contact </a> ou <a href="https://discord.gg/jKkUg4B" target="_blank" rel="noopener noreferrer">discord</a> .</div>
+
+<h2>Références  </h2>
+<ul>
+<li>Documentation officielle Samsung Developer (Mode dev, SDB, certificats) — <a href="https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html">developer.samsung.com</a></li>
+<li>Retrait Steam Link sur Samsung (support Valve) — <a href="https://help.steampowered.com/en/faqs/view/175C-DDCE-F0CF-B3BD">Valve</a></li>
+<li>Forum Kodi · Tizen — <a href="https://forum.kodi.tv/showthread.php?tid=381319">forum.kodi.tv</a></li>
+<li>Apps2Samsung — <a href="https://apps2samsung.madebypatrick.nl/">apps2samsung.madebypatrick.nl</a></li>
+<li>Moonlight pour Tizen — <a href="https://github.com/OneLiberty/moonlight-chrome-tizen">moonlight-chrome-tizen</a></li>
+</ul>
+<p><em>Dernière mise à jour : décembre 2026. Les chemins de menus varient légèrement selon le modèle et le firmware.</em></p></article><section id="comments" class="comments-section" hidden></section></main>
+<footer>© 2026 Dingodor One Tech · <a href="/soutien.html">Soutenir le travail</a> · <a href="/page.html?slug=contact">Contact</a></footer><script src="/wp-content.js?v=20-firebase" defer></script><script src="/webpushr.js?v=11-contextual-help" defer></script><script src="/translate.js?v=3-header-languages" defer></script></body></html>
