@@ -1,5 +1,4 @@
 {
-  "updated": "2026-12-31",
   "deals": [
     {
       "id": "aliexpress-entrepot-eu-promo-2027",
@@ -19,19 +18,6 @@
       "fingerprint": "aliexpress-entrepot-eu-promo-2027"
     },
     {
-      "id": "bon-plan-10004706",
-      "message": "🔥 **GeekBuying**\n\nAIRSEEKERS TRON Robot Tondeuse, Navigation RTK + VIO + Vision 3D, Batterie 15Ah, Rendement 200m²/h, Largeur de Coupe 300\n\n💥 Code : **AIRSEEK01**\n\n📉 1279.00 € au lieu de 1699.00 € (soit 420 € d'économie)\n\n⏰ Valable jusqu'au 2027-06-30\n\n📦 Catégorie : Maison & jardin\n\n[Voir l'offre GeekBuying](https://fr.geekbuying.com/item/AIRSEEKERS-TRON-Tondeuse-gazon-robotis-e-10004706.html?idev_id=1151)",
-      "products": [
-        {
-          "url": "https://fr.geekbuying.com/item/AIRSEEKERS-TRON-Tondeuse-gazon-robotis-e-10004706.html?idev_id=1151",
-          "title": "AIRSEEKERS TRON Robot Tondeuse, Navigation RTK + VIO + Vision 3D, Batterie 15Ah, Rendement 200m²/h, Largeur de Coupe 300",
-          "image": "/bon-plan-media/1953f3bd685706c92ed0368a29d73d0a1b71362ceb0070875ff69f0a502971da.jpg"
-        }
-      ],
-      "date": "2026-12-31T14:15:03.244296+00:00",
-      "fingerprint": "1b888ebad7d72cf02d7ed23201b1f37650ce3eac29d0aaf8877f3973e7cb96e2"
-    },
-    {
       "id": "bon-plan-|219.00|CZ",
       "message": "🔥 **Banggood**\n\nArtillery® SW X4 Plus High Speed 3D Printer 300*300*400mm Printing Area 4.3 inch Touchscreen 500mm/s\n\n💥 Code : **BG84d463**\n\n📉 219.00 €\n\n⏰ Valable jusqu'au 12-31\n\n📦 Catégorie : 3D Printer\n\n[Voir l'offre Banggood](https://www.banggood.com/Artillery-SW-X4-Plus-High-Speed-3D-Printer-300+300+400mm-Printing-Area-4_3-inch-Touchscreen-500mm-or-s-p-2008083.html?akmClientCountry=HK&cur_warehouse=CZ&a=1729480858.9424&DCC=FR&currency=USD&p=7L20141522745201504G)",
       "products": [
@@ -43,6 +29,19 @@
       ],
       "date": "2026-12-31T14:15:03.322187+00:00",
       "fingerprint": "49732de98bb1a4e6d29935d1817b94723108cbcb006bbfb6c59ead057094d2e4"
+    },
+    {
+      "id": "bon-plan-10004706",
+      "message": "🔥 **GeekBuying**\n\nAIRSEEKERS TRON Robot Tondeuse, Navigation RTK + VIO + Vision 3D, Batterie 15Ah, Rendement 200m²/h, Largeur de Coupe 300\n\n💥 Code : **AIRSEEK01**\n\n📉 1279.00 € au lieu de 1699.00 € (soit 420 € d'économie)\n\n⏰ Valable jusqu'au 2027-06-30\n\n📦 Catégorie : Maison & jardin\n\n[Voir l'offre GeekBuying](https://fr.geekbuying.com/item/AIRSEEKERS-TRON-Tondeuse-gazon-robotis-e-10004706.html?idev_id=1151)",
+      "products": [
+        {
+          "url": "https://fr.geekbuying.com/item/AIRSEEKERS-TRON-Tondeuse-gazon-robotis-e-10004706.html?idev_id=1151",
+          "title": "AIRSEEKERS TRON Robot Tondeuse, Navigation RTK + VIO + Vision 3D, Batterie 15Ah, Rendement 200m²/h, Largeur de Coupe 300",
+          "image": "/bon-plan-media/1953f3bd685706c92ed0368a29d73d0a1b71362ceb0070875ff69f0a502971da.jpg"
+        }
+      ],
+      "date": "2026-12-31T14:15:03.244296+00:00",
+      "fingerprint": "1b888ebad7d72cf02d7ed23201b1f37650ce3eac29d0aaf8877f3973e7cb96e2"
     }
   ]
 }
