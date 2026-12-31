@@ -2,12 +2,12 @@
   "deals": [
     {
       "id": "aliexpress-entrepot-eu-300x250",
-      "message": "🇪🇺 **AliExpress** — Entrepôts européens, sans frais de douane\n\nCommandez via la boutique AliExpress depuis l'Europe et évitez les délais et droits de douane. Voir les offres sélectionnées (image 300×250) :",
+      "message": "🇪🇺 **AliExpress** — Entrepôts européens, sans frais de douane\n\nCommandez via la boutique AliExpress depuis l'Europe et évitez les délais et droits de douane. Voir les offres sélectionnées :",
       "products": [
         {
           "url": "https://s.click.aliexpress.com/e/_c400E9ek?bz=300*250",
           "title": "Offres AliExpress entrepôts européens sans frais de douane",
-          "image": "https://ae-pic-a1.aliexpress-media.com/kf/S71d4a2146c2342389f45dc197c586dc5f/300x250.png",
+          "image": "/bon-plan-media/a4966f3a7119ac29f4dc52dac6c40f5aa2f12e268ad47121e680f3cf8dc7a8ea.png",
           "width": 300,
           "height": 250
         }
