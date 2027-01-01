@@ -1,1 +1,30 @@
-{"updated":"2027-01-01","deals":[{"id":"bon-plan-10003235","message":"🔥 **GeekBuying**\n\nDéballé: Jimmy H11 Pro Aspirateur sans fil, aspiration 700 W/260 AW, autonomie 90 min, tube flexible, 7 outils de nettoyage, affichage LED, pour tapis/sols durs - Gris foncé\n\n💥 Code : **JMMYH11P**\n\n📉 239.00 € au lieu de 399.00 € (soit 160 € d'économie)\n\n⏰ Valable jusqu'au 2027-02-22\n\n📦 Catégorie : Maison & jardin","products":[{"url":"https://fr.geekbuying.com/item/JIMMY-H11-Pro-Aspirateur-sans-fil-gris-fonc-10003235.html?idev_id=1151","title":"Jimmy H11 Pro Aspirateur sans fil, 700 W/260 AW, 90 min","image":"/bon-plan-media/c83e49d2193a8247f1203e718dcea65e5ee232eb3d90db4f73bd1d4b20cb5c69.jpg"}],"date":"2027-01-01T13:03:35.971732+00:00","fingerprint":"79ac0b03f9cc3bd5102b93ab3c059d4552a4820f90dc55a6438f332c243189e9"},{"id":"bon-plan-|219.00|CZ","message":"🔥 **Banggood**\n\nArtillery® SW X4 Plus High Speed 3D Printer 300*300*400mm Printing Area 4.3 inch Touchscreen 500mm/s\n\n💥 Code : **BG84d463**\n\n📉 219.00 €\n\n⏰ Valable jusqu'au 12-31\n\n📦 Catégorie : 3D Printer","products":[{"url":"https://www.banggood.com/Artillery-SW-X4-Plus-High-Speed-3D-Printer-300+300+400mm-Printing-Area-4_3-inch-Touchscreen-500mm-or-s-p-2008083.html?akmClientCountry=HK&cur_warehouse=CZ&a=1729480858.9424&DCC=FR&currency=USD&p=7L20141522745201504G","title":"Artillery® SW X4 Plus High Speed 3D Printer 300*300*400mm Printing Area 4.3 inch Touchscreen 500mm/s","image":"/bon-plan-media/5c5379a3dc3b169260e015ae7c3e88783420a7e949a6aa9931edc2db8351aa08.webp"}],"date":"2026-12-31T23:22:53.953495+00:00","fingerprint":"49732de98bb1a4e6d29935d1817b94723108cbcb006bbfb6c59ead057094d2e4"}]}
+{
+  "deals": [
+    {
+      "id": "bon-plan-10003235",
+      "message": "🔥 **GeekBuying**\n\nDéballé: Jimmy H11 Pro Aspirateur sans fil, aspiration 700 W/260 AW, autonomie 90 min, tube flexible, 7 outils de nettoyage, affichage LED, pour tapis/sols durs - Gris foncé\n\n💥 Code : **JMMYH11P**\n\n📉 239.00 € au lieu de 399.00 € (soit 160 € d'économie)\n\n⏰ Valable jusqu'au 2027-02-22\n\n📦 Catégorie : Maison & jardin",
+      "products": [
+        {
+          "url": "https://fr.geekbuying.com/item/JIMMY-H11-Pro-Aspirateur-sans-fil-gris-fonc-10003235.html?idev_id=1151",
+          "title": "Jimmy H11 Pro Aspirateur sans fil, 700 W/260 AW, 90 min",
+          "image": "/bon-plan-media/c83e49d2193a8247f1203e718dcea65e5ee232eb3d90db4f73bd1d4b20cb5c69.jpg"
+        }
+      ],
+      "date": "2027-01-01T13:03:35.971732+00:00",
+      "fingerprint": "79ac0b03f9cc3bd5102b93ab3c059d4552a4820f90dc55a6438f332c243189e9"
+    },
+    {
+      "id": "bon-plan-|219.00|CZ",
+      "message": "🔥 **Banggood**\n\nArtillery® SW X4 Plus High Speed 3D Printer 300*300*400mm Printing Area 4.3 inch Touchscreen 500mm/s\n\n💥 Code : **BG84d463**\n\n📉 219.00 €\n\n⏰ Valable jusqu'au 12-31\n\n📦 Catégorie : 3D Printer",
+      "products": [
+        {
+          "url": "https://www.banggood.com/Artillery-SW-X4-Plus-High-Speed-3D-Printer-300+300+400mm-Printing-Area-4_3-inch-Touchscreen-500mm-or-s-p-2008083.html?akmClientCountry=HK&cur_warehouse=CZ&a=1729480858.9424&DCC=FR&currency=USD&p=7L20141522745201504G",
+          "title": "Artillery® SW X4 Plus High Speed 3D Printer 300*300*400mm Printing Area 4.3 inch Touchscreen 500mm/s",
+          "image": "/bon-plan-media/5c5379a3dc3b169260e015ae7c3e88783420a7e949a6aa9931edc2db8351aa08.webp"
+        }
+      ],
+      "date": "2026-12-31T23:22:53.953495+00:00",
+      "fingerprint": "49732de98bb1a4e6d29935d1817b94723108cbcb006bbfb6c59ead057094d2e4"
+    }
+  ]
+}
